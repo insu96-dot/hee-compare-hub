@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>High-entropy Electrolyte (HEE) Literature</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #14201b;
+  --muted: #3d4f46;
+  --line: #b7c6bc;
+  --bg: #eef2ee;
+  --panel: #fffcf6;
+  --accent: #18563f;
+  --chip: #e2ebe4;
+  --head: #d7e6dc;
+  --touch: 2.75rem;
+  font-family: "IBM Plex Sans", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #dfe8e1 0%, transparent 55%),
+    linear-gradient(180deg, #f4f7f4, var(--bg));
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 16px;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; }
+header {
+  padding: 1rem clamp(.75rem, 3vw, 2rem) .75rem;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(8px);
+  position: sticky; top: 0; z-index: 5;
+}
+header h1 {
+  margin: 0 0 .45rem;
+  font-size: clamp(1.2rem, 3.2vw, 1.6rem);
+  letter-spacing: -.02em;
+  font-weight: 650;
+  max-width: 48rem;
+  line-height: 1.25;
+}
+header .subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(.92rem, 2.4vw, 1.02rem);
+  max-width: 44rem;
+  line-height: 1.45;
+}
+nav.tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: .4rem;
+  margin-top: .9rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: .1rem 0 .25rem;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+nav.tabs button {
+  flex: 0 0 auto;
+  padding: .55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: .95rem;
+  cursor: pointer;
+  min-height: var(--touch);
+  touch-action: manipulation;
+}
+nav.tabs button[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+main { padding: 1rem clamp(.75rem, 3vw, 2rem) 2.75rem; }
+.panel { display: none; }
+.panel.active { display: block; }
+.note {
+  margin: 0 0 1rem;
+  padding: .85rem 1rem;
+  background: var(--chip);
+  border-left: 4px solid var(--accent);
+  color: var(--ink);
+  font-size: .95rem;
+  max-width: 56rem;
+  line-height: 1.45;
+}
+.filter-panel {
+  margin: 0 0 .75rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--panel);
+}
+.filter-panel > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: .55rem .75rem;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--ink);
+  user-select: none;
+  touch-action: manipulation;
+}
+.filter-panel > summary::-webkit-details-marker { display: none; }
+.filter-panel > summary::before {
+  content: "▸ ";
+  color: var(--muted);
+  font-weight: 400;
+}
+.filter-panel[open] > summary::before { content: "▾ "; }
+.filter-panel > summary .filter-hint {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: .82rem;
+  margin-left: .35rem;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem .75rem;
+  margin: 0;
+  padding: 0 .75rem .75rem;
+  align-items: flex-end;
+}
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: .28rem;
+  font-size: .8rem;
+  color: var(--muted);
+  min-width: min(100%, 10rem);
+  flex: 1 1 9.5rem;
+}
+.filters select, .filters input {
+  font: inherit;
+  font-size: 1rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: #fff;
+  color: var(--ink);
+  min-height: var(--touch);
+  width: 100%;
+}
+.filters .grow { flex: 2 1 14rem; min-width: min(100%, 14rem); }
+.filters .filter-actions {
+  display: flex;
+  align-items: flex-end;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.filters .reset-btn {
+  font: inherit;
+  font-size: .9rem;
+  padding: .55rem .9rem;
+  min-height: var(--touch);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--chip);
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+.filters .reset-btn:hover { border-color: var(--accent); }
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: .35rem;
+  overscroll-behavior-x: contain;
+}
+table.dash {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 62rem;
+  font-size: .95rem;
+}
+table.dash th, table.dash td {
+  padding: .65rem .7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+  line-height: 1.4;
+}
+table.dash th {
+  position: sticky; top: 0;
+  background: var(--head);
+  color: var(--ink);
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  z-index: 1;
+}
+table.dash th button {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 1.6rem;
+}
+table.dash th .sort {
+  color: var(--muted);
+  font-size: .78rem;
+}
+table.dash tbody tr.comp-row:nth-child(4n+1) td { background: #f7faf8; }
+table.dash tr.comp-row:hover td { background: #eef6f1; }
+table.dash tr.comp-detail td {
+  background: #f3f7f5;
+  padding: .55rem .75rem .75rem;
+  border-bottom: 1px solid var(--line);
+}
+.comp-line {
+  display: flex;
+  align-items: flex-start;
+  gap: .35rem;
+}
+.comp-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  margin-top: .05rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: #eef4f0;
+  color: var(--ink);
+  font-size: .72rem;
+  line-height: 1;
+  padding: 0;
+}
+.comp-text { flex: 1 1 auto; word-break: break-word; }
+.comp-blocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem .85rem;
+  font-size: .88rem;
+  line-height: 1.4;
+}
+.comp-block strong {
+  display: block;
+  font-size: .75rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .18rem;
+}
+.comp-block .val { word-break: break-word; }
+.comp-block .note {
+  margin: .35rem 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: .8rem;
+  max-width: none;
+  line-height: 1.35;
+}
+.num { font-variant-numeric: tabular-nums; }
+.chip {
+  display: inline-block;
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  background: var(--chip);
+  font-size: .8rem;
+  margin: .08rem .18rem .08rem 0;
+  white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.chip.core { background: #cfe3d7; }
+.chip.following { background: #d5dced; }
+.chip.cat { background: #dce8e0; }
+.cite {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .4rem;
+  max-width: 18rem;
+}
+.cite a { word-break: break-word; font-weight: 550; }
+.info {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #eef4f0;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  cursor: help;
+  position: relative;
+  padding: 0;
+  touch-action: manipulation;
+}
+.info:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.info .tip {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 1.5rem));
+  padding: .65rem .75rem;
+  background: #14201b;
+  color: #f7f5ef;
+  border-radius: .4rem;
+  font-size: .84rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  box-shadow: 0 10px 28px rgba(0,0,0,.2);
+  pointer-events: none;
+}
+.info.show-tip .tip, .info.open .tip { display: block; }
+.comp {
+  max-width: 22rem;
+  word-break: break-word;
+  cursor: pointer;
+}
+.comp .comp-line { pointer-events: none; }
+.comp .comp-toggle {
+  pointer-events: none;
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1rem 1.1rem;
+  margin: 0 0 1rem;
+  max-width: 52rem;
+}
+.card h2 { margin: 0 0 .4rem; font-size: 1.08rem; }
+.card h3 { margin: 1rem 0 .35rem; font-size: 1rem; }
+.meta { color: var(--muted); font-size: .86rem; }
+ul.compact { margin: .3rem 0; padding-left: 1.05rem; }
+.table-wrap.nested { min-width: 0; margin-top: .45rem; overflow-x: auto; }
+.table-wrap.nested table { min-width: 28rem; width: 100%; border-collapse: collapse; font-size: .9rem; }
+.table-wrap.nested th, .table-wrap.nested td {
+  padding: .4rem .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top;
+}
+.table-wrap.nested th { background: var(--head); }
+.empty {
+  padding: .75rem 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.card-list { display: none; }
+.paper-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  padding: .55rem .65rem;
+  margin: 0 0 .45rem;
+}
+.paper-card .pc-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .35rem;
+  align-items: center;
+  margin-bottom: .28rem;
+}
+.paper-card .pc-year {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: .92rem;
+}
+.paper-card .pc-cite { margin: 0 0 .35rem; }
+.paper-card .pc-cite a { font-size: .9rem; font-weight: 600; line-height: 1.3; }
+.paper-card .cite { max-width: 100%; }
+.paper-card .chip { font-size: .72rem; padding: .04rem .38rem; margin: 0 .1rem 0 0; }
+.paper-card dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  column-gap: .4rem;
+  row-gap: .12rem;
+  font-size: .8rem;
+  line-height: 1.3;
+}
+.paper-card dt { color: var(--muted); font-weight: 550; }
+.paper-card dd { margin: 0; word-break: break-word; }
+.paper-card .comp-expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  width: 100%;
+  margin: .4rem 0 .15rem;
+  padding: .48rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: #eef4f0;
+  color: var(--ink);
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-height: 2.35rem;
+}
+.paper-card .comp-expand-btn .chev {
+  color: var(--accent);
+  font-size: .9rem;
+  line-height: 1;
+}
+.paper-card .comp-expand-btn[aria-expanded="true"] {
+  background: var(--chip);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+.paper-card .comp-expand-panel {
+  margin-top: .3rem;
+}
+.paper-card .comp-blocks {
+  grid-template-columns: 1fr;
+  gap: .35rem;
+  margin-top: .2rem;
+  font-size: .82rem;
+}
+.paper-card .comp-block {
+  padding: .28rem .35rem;
+  background: #f3f7f5;
+  border-radius: .25rem;
+}
+footer {
+  padding: 0 clamp(.75rem,3vw,2rem) 1.5rem;
+  color: var(--muted);
+  font-size: .82rem;
+}
+@media (max-width: 900px) {
+  html, body { overflow-x: hidden; }
+  .desktop-only { display: none !important; }
+  .card-list { display: block; }
+  nav.tabs {
+    flex-wrap: wrap;
+    overflow-x: hidden;
+    gap: .35rem;
+  }
+  nav.tabs button { font-size: .94rem; }
+  .filters { gap: .4rem; margin-bottom: .65rem; }
+  .filters label { min-width: calc(50% - .25rem); flex: 1 1 calc(50% - .25rem); }
+  .filters .grow { min-width: 100%; flex: 1 1 100%; }
+  .filters select, .filters input {
+    min-height: 2.35rem;
+    font-size: .9rem;
+    padding: .4rem .5rem;
+  }
+  .note { padding: .6rem .7rem; font-size: .95rem; margin-bottom: .7rem; line-height: 1.45; }
+  .paper-card .pc-year { font-size: 1rem; }
+  .paper-card .pc-cite a { font-size: .98rem; }
+  .paper-card .chip { font-size: .8rem; }
+  .paper-card dl { font-size: .88rem; line-height: 1.35; }
+  .info .tip { max-width: calc(100vw - 1.5rem); }
+  .table-wrap.nested { overflow-x: visible; }
+  .table-wrap.nested table { min-width: 0; font-size: .8rem; }
+  .table-wrap.nested th, .table-wrap.nested td {
+    padding: .3rem .35rem;
+    word-break: break-word;
+    white-space: normal;
+  }
+  .card { padding: .75rem .8rem; margin-bottom: .7rem; }
+  .comp-blocks { grid-template-columns: 1fr; }
+}
+@media (min-width: 901px) {
+  .card-list { display: none !important; }
+}
+@media (max-width: 520px) {
+  header { padding: .75rem .7rem .55rem; }
+  header h1 { font-size: 1.08rem; margin-bottom: .3rem; }
+  header .subtitle { font-size: .84rem; }
+  nav.tabs { margin-top: .55rem; gap: .28rem; }
+  nav.tabs button { padding: .4rem .7rem; font-size: .9rem; min-height: 2.2rem; }
+  main { padding: .7rem .7rem 1.6rem; }
+  .filters label { min-width: 100%; flex: 1 1 100%; }
+  .note { font-size: .93rem; }
+  .paper-card { padding: .48rem .55rem; margin-bottom: .38rem; }
+  .paper-card .pc-year { font-size: .98rem; }
+  .paper-card .pc-cite a { font-size: .96rem; }
+  .paper-card .chip { font-size: .78rem; }
+  .paper-card dl { grid-template-columns: 5.2rem 1fr; font-size: .86rem; row-gap: .08rem; }
+}
+</style>
+<body>
+<header>
+  <h1>High-entropy Electrolyte (HEE) Literature</h1>
+  <p class="subtitle">HEE 관련 논문을 비교해 보고, 연구실 그룹과 발전 방향·연속성까지 이어서 살펴볼 수 있습니다.</p>
+  <nav class="tabs" aria-label="Tabs">
+    <button type="button" data-panel="dashboard" aria-selected="true">Dashboard</button>
+    <button type="button" data-panel="directions" aria-selected="false">Directions</button>
+    <button type="button" data-panel="groups" aria-selected="false">Groups</button>
+    <button type="button" data-panel="continuity" aria-selected="false">Continuity</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="dashboard" aria-label="Dashboard">
+  <p class="note">연도순으로 논문을 빠르게 훑습니다. Review(모음집)는 여기 목록에 없습니다. 실험 조건이 다른 수치는 서로 순위를 매기지 않습니다.</p>
+  <details class="filter-panel">
+    <summary>Search &amp; filters <span class="filter-hint" id="filter-hint"></span></summary>
+    <div class="filters">
+      <label class="grow">Search
+        <input id="f-q" type="search" placeholder="Citation, journal, composition…" autocomplete="off" enterkeyhint="search">
+      </label>
+      <label>Lane
+        <select id="f-lane"><option value="">All</option><option value="Core">Core</option><option value="Following">Following</option></select>
+      </label>
+      <label>Category
+        <select id="f-category"><option value="">All</option><option value="multi-salt">multi-salt</option><option value="multi-solvent">multi-solvent</option></select>
+      </label>
+      <div class="filter-actions">
+        <button type="button" class="reset-btn" id="f-reset">Reset filters</button>
+      </div>
+    </div>
+  </details>
+  <p class="meta" id="dash-count" style="margin:.15rem 0 .45rem"></p>
+  <div class="table-wrap desktop-only">
+    <table class="dash">
+      <thead>
+        <tr>
+          <th data-key="year"><button type="button">Year <span class="sort"></span></button></th>
+          <th data-key="category"><button type="button">Category <span class="sort"></span></button></th>
+          <th data-key="main_composition"><button type="button">Main composition <span class="sort"></span></button></th>
+          <th data-key="journal"><button type="button">Journal <span class="sort"></span></button></th>
+          <th data-key="cathode"><button type="button">Cathode <span class="sort"></span></button></th>
+          <th data-key="anode"><button type="button">Anode <span class="sort"></span></button></th>
+          <th data-key="form_factor"><button type="button">Form factor <span class="sort"></span></button></th>
+          <th data-key="lane"><button type="button">Lane <span class="sort"></span></button></th>
+          <th data-key="citation"><button type="button">Citation <span class="sort"></span></button></th>
+        </tr>
+      </thead>
+      <tbody id="dash-body"></tbody>
+    </table>
+  </div>
+  <div class="card-list" id="dash-cards" aria-live="polite"></div>
+  <p class="empty" id="dash-empty" hidden>No papers match the current filters.</p>
+</section>
+<section class="panel" id="directions" aria-label="Directions">
+<p class="note">여러 연구실이 공유하는 질문 축입니다. 주 지도로 읽습니다.</p><div class="card"><h2>1. 역할·분포·상태</h2><p>성분 수만으로는 결과가 정해지지 않는다는 질문이 여러 연구실에서 반복된다.</p><p>교신 그룹이 다섯으로 갈린다. 한 랩의 고유 스토리보다 공유된 질문에 가깝다.</p><div class="table-wrap nested"><table><thead><tr><th>Paper</th><th>Group</th><th>Question</th></tr></thead><tbody><tr><td>Xia JACS 2026</td><td>Tsinghua Kai Liu</td><td>염 역할로 조성을 고를 수 있는가</td></tr><tr><td>Kim NE 2023</td><td>Stanford Cui</td><td>평균 배위가 비슷해도 응집·수송이 달라지는가</td></tr><tr><td>Luo Joule 2026</td><td>Hunan Gao–Lu</td><td>성분 수가 같아도 상태 분포와 저온 최적이 달라지는가</td></tr><tr><td>Liu AFM 2026</td><td>NUIST + Cheng</td><td>염 수를 늘리면 구조·성능이 계속 좋아지는가</td></tr><tr><td>He MSDE 2026</td><td>ECUST</td><td>Ssc·S2가 Li 이동도와 어떻게 연결되는가</td></tr></tbody></table></div></div><div class="card"><h2>2. 용매·희석·공용매</h2><p>용매 종류·크기·희석 조건을 바꾸며 같은 ‘다성분’을 다시 묻는다.</p><p>Delft 안에서는 질문이 이어지고, Wuhan·NTU는 다른 교신에서 같은 계열의 질문을 연다.</p><div class="table-wrap nested"><table><thead><tr><th>Paper</th><th>Group</th><th>Question</th></tr></thead><tbody><tr><td>Wang NC 2023</td><td>TU Delft RST</td><td>희석 다염으로 배위·계면을 바꿀 수 있는가</td></tr><tr><td>Wang AM 2023</td><td>TU Delft RST</td><td>carbonate에서 nitrate 용해와 graphite 수명</td></tr><tr><td>Wang AM 2025</td><td>Wuhan Zhejun Li</td><td>같은 성분 수에서 용매 크기가 결과를 바꾸는가</td></tr><tr><td>Zhang CCS 2020</td><td>NTU Chen</td><td>다용매로 동결·저온 수송을 나눌 수 있는가</td></tr></tbody></table></div></div><div class="card"><h2>3. graphite·공삽입·충전</h2><p>흑연 쪽 공삽입·충전·실용 포맷이 다염 설계의 시험대가 된다.</p><p>Delft와 Cheng이 다른 교신으로 같은 전극 문제에 닿는다.</p><div class="table-wrap nested"><table><thead><tr><th>Paper</th><th>Group</th><th>Question</th></tr></thead><tbody><tr><td>Wang AEL 2024</td><td>TU Delft RST</td><td>PC graphite에서 다염이 co-intercalation을 완화하는가</td></tr><tr><td>Zhang AEL 2025</td><td>Cheng</td><td>다염을 graphite 충전·3 Ah pouch로 확장할 수 있는가</td></tr><tr><td>Liu MH 2026</td><td>NUIST–Cheng (후보)</td><td>작은 ester·저온 graphite</td></tr></tbody></table></div></div><div class="card"><h2>4. 계면·안전·실용 셀</h2><p>산업·파우치·안전 조건이 다염·다용매 해석의 범위를 바꾼다.</p><p>대학 연구실과 산업 소속이 섞여 있다.</p><div class="table-wrap nested"><table><thead><tr><th>Paper</th><th>Group</th><th>Question</th></tr></thead><tbody><tr><td>Liu ESM 2025</td><td>State Grid Hunan</td><td>TEP·다염을 산업 셀 안전과 맞출 수 있는가</td></tr><tr><td>Zhang AEL 2025</td><td>Cheng</td><td>3 Ah pouch에서의 확장</td></tr><tr><td>Zhang ACS Nano 2026</td><td>Qingdao</td><td>descriptor 최대와 수명 최대가 같은가</td></tr></tbody></table></div></div><div class="card"><h2>5. 온도·평형</h2><p>온도에 따른 평형·최적점이 염 조합과 함께 움직인다.</p><p>연구 트리의 랩 안 연속(Delft, Cheng)은 위 방향 중 일부만 덮는다.</p><p>트리에서 특정 그룹만 따라가면, 역할·분포·온도처럼 **여러 랩에 걸친 방향**이 한 그룹의 습관처럼 보일 수 있다.</p><p>그래서 트리는 주 지도가 아니라, 편향 점검용 백데이터로 둔다.</p><div class="table-wrap nested"><table><thead><tr><th>Paper</th><th>Group</th><th>Question</th></tr></thead><tbody><tr><td>Yang JACS 2026</td><td>CAS 공동</td><td>온도별 CIP 평형을 염 조합으로 조절할 수 있는가</td></tr><tr><td>Luo Joule 2026</td><td>Hunan Gao–Lu</td><td>상태 분포와 저온 최적</td></tr><tr><td>Zhang CCS 2020</td><td>NTU Chen</td><td>동결·저온 수송</td></tr></tbody></table></div></div>
+</section>
+<section class="panel" id="groups" aria-label="Groups">
+<p class="note">교신저자 소속 연구실을 보는 화면입니다. 편향 점검용이며 성능 순위는 두지 않습니다.</p>
+<div class="card">
+  <h2>TU Delft RST</h2>
+  <p class="meta">Delft University of Technology, Radiation Science and Technology</p>
+  <p><strong>Corresponding</strong> Chenglong Zhao, Marnix Wagemaker, Qidi Wang</p>
+  <h3>Observation</h3>
+  <p>다염이 배위와 계면을 함께 바꾼다는 연결을 반복해서 쓴다.</p>
+  <h3>Strength · contrast</h3>
+  <p>용해·수송·계면·셀 결과를 한 논문 안에서 잇는다. 성립 조건은 각 논문의 용매와 셀이다.</p>
+  <p>성분 수 자체보다 음이온 참여와 계면 결과를 같이 본다. entropy 단독 인과로 읽지 않는다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/e8m328xh.md">e8m328xh</a></li><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ap7fl78t.md">ap7fl78t</a></li><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/rqvtd779.md">rqvtd779</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>Stanford Cui</h2>
+  <p class="meta">Stanford University</p>
+  <p><strong>Corresponding</strong> Yi Cui</p>
+  <h3>Observation</h3>
+  <p>평균 배위가 비슷해도 더 큰 응집과 수송이 달라질 수 있다고 읽는다.</p>
+  <h3>Strength · contrast</h3>
+  <p>국소 배위와 중간 규모 구조를 나눈다. cluster 개수를 물리 반경으로 바꾸지 않는다.</p>
+  <p>Delft 다염 축과 달리 이 Core 편은 다용매 조합을 본다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/nqpsxli7.md">nqpsxli7</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>Tsinghua Kai Liu</h2>
+  <p class="meta">Tsinghua University, Chemical Engineering</p>
+  <p><strong>Corresponding</strong> Kai Liu</p>
+  <h3>Observation</h3>
+  <p>성분 수를 늘리기보다 염의 배위 역할로 난용성 염과 배위망을 고른다.</p>
+  <h3>Strength · contrast</h3>
+  <p>염 선택 원리를 구조 지표와 셀 결과로 잇는다. 450 µm·1C와 40 µm 시험은 별도 조건이다.</p>
+  <p>표시명 Xia와 교신 연구실이 다르다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/udwjk9tv.md">udwjk9tv</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>Wuhan Zhejun Li</h2>
+  <p class="meta">Wuhan University</p>
+  <p><strong>Corresponding</strong> Zhejun Li</p>
+  <h3>Observation</h3>
+  <p>같은 성분 수에서도 ester 크기와 교환이 수송과 전지 결과를 바꾼다고 본다.</p>
+  <h3>Strength · contrast</h3>
+  <p>성분 수와 분자 크기·화학종을 나눠 비교한다. SHEE/LHEE에서는 점도·donor도 함께 변한다.</p>
+  <p>색인 표시명 Wang이지만 Delft·Stanford 그룹과 다르다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/nwawt6ye.md">nwawt6ye</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>State Grid Hunan</h2>
+  <p class="meta">State Grid Hunan Electric Power Company Limited</p>
+  <p><strong>Corresponding</strong> Kuo Chen, Luojia Chen, Baohui Chen</p>
+  <h3>Observation</h3>
+  <p>고함량 TEP를 graphite와 맞추려면 조성뿐 아니라 formation과 주입을 함께 본다.</p>
+  <h3>Strength · contrast</h3>
+  <p>산업 셀 적용을 조성·공정과 같이 제시한다. 대형 셀 결과만으로 HEE 고유 효과를 증명하지는 않는다.</p>
+  <p>표시명 Liu와 교신 소속이 다르다. 대학 연구실이 아닌 산업 공동 교신이다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ix4vlfez.md">ix4vlfez</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>NTU Xiaodong Chen</h2>
+  <p class="meta">Nanyang Technological University</p>
+  <p><strong>Corresponding</strong> Xiaodong Chen</p>
+  <h3>Observation</h3>
+  <p>다용매 혼합의 상 유지와 저온 수송을 전지 충방전과 나눠 본다.</p>
+  <h3>Strength · contrast</h3>
+  <p>동결 억제와 저온 작동을 분리해 제시한다. −130 °C DSC를 전지 작동 온도로 읽지 않는다.</p>
+  <p>표시명 Zhang이지만 Qingdao·Cheng 축의 Zhang 논문과 그룹이 다르다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ut3lg8rb.md">ut3lg8rb</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>Qingdao Fang–Liu–Tang</h2>
+  <p class="meta">Qingdao University</p>
+  <p><strong>Corresponding</strong> Timing Fang, Xiaomin Liu, Xiao Tang</p>
+  <h3>Observation</h3>
+  <p>descriptor가 큰 조성과 수명이 긴 조성이 갈릴 수 있다고 읽는다.</p>
+  <h3>Strength · contrast</h3>
+  <p>물성 지표와 셀 수명 순위를 따로 보여 준다. 최대 descriptor를 최대 수명으로 바꾸지 않는다.</p>
+  <p>표시명 Zhang이지만 NTU·Cheng 그룹과 다르다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/fyer9uhf.md">fyer9uhf</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>CAS IHEP·IMR 공동</h2>
+  <p class="meta">Institute of Physics and Institute of Metal Research, Chinese Academy of Sciences</p>
+  <p><strong>Corresponding</strong> Xiqian Yu, Huicong Yang, Hong Li</p>
+  <h3>Observation</h3>
+  <p>음이온별 CIP 형성의 온도 응답을 섞어 저온에서도 배위 구조를 유지하려 한다.</p>
+  <h3>Strength · contrast</h3>
+  <p>상온 구조와 냉각 응답, 첨가제 역할을 나눈다. 두 주염 ΔS 평균을 혼합물 측정값으로 쓰지 않는다.</p>
+  <p>공동 교신이 두 연구소에 걸쳐 있다. 표시명 Yang은 제1저자 쪽 이름이다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/q4ra9alb.md">q4ra9alb</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>Cheng / Southeast–Tianmu</h2>
+  <p class="meta">Southeast University and Tianmu Lake Institute; affiliation label differs by source</p>
+  <p><strong>Corresponding</strong> Xin-Bing Cheng</p>
+  <h3>Observation</h3>
+  <p>전도도 순위와 충전·수명 순위가 다를 수 있고, 염 수를 늘려도 구조 종류가 단조 증가하지 않을 수 있다고 본다.</p>
+  <h3>Strength · contrast</h3>
+  <p>실용 셀 조건과 구조 지표를 같이 둔다. 3 Ah pouch와 4C coin을 한 실증으로 합치지 않는다.</p>
+  <p>AFM 편은 NUIST와 공동 교신이다. AEL 소속 표기는 자료마다 갈린다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/9zh77jjv.md">9zh77jjv</a></li><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/iszjvdm6.md">iszjvdm6</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>NUIST Jingfa Li</h2>
+  <p class="meta">Nanjing University of Information Science and Technology</p>
+  <p><strong>Corresponding</strong> Jingfa Li</p>
+  <h3>Observation</h3>
+  <p>염 수 증가와 구조 다양성·성능이 같은 순서로 움직이지 않는다고 본다.</p>
+  <h3>Strength · contrast</h3>
+  <p>HEE6–10 비교로 비단조 구간을 보여 준다. Ω를 용액 전체 entropy로 읽지 않는다.</p>
+  <p>이 논문은 Cheng 축과 공동 교신이다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/iszjvdm6.md">iszjvdm6</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>ECUST Lin–Lian–Yang</h2>
+  <p class="meta">East China University of Science and Technology</p>
+  <p><strong>Corresponding</strong> Yiting Lin, Cheng Lian, Cheng Yang</p>
+  <h3>Observation</h3>
+  <p>국소 상태 분포와 pair correlation을 Li 이동도와 잇는 분석 틀을 제시한다.</p>
+  <h3>Strength · contrast</h3>
+  <p>계산 지표의 정의와 셀 결과를 구분한다. 네 점 fit을 절대 예측식으로 쓰지 않는다.</p>
+  <p>Luo 편의 Ssc와 이름은 같아도 그룹과 계산 범위는 별도로 확인한다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/jxh45szf.md">jxh45szf</a></li></ul>
+</div>
+
+<div class="card">
+  <h2>Hunan Gao–Lu</h2>
+  <p class="meta">Hunan University</p>
+  <p><strong>Corresponding</strong> Caitian Gao, Bingan Lu</p>
+  <h3>Observation</h3>
+  <p>성분 수보다 이온 주변 상태 분포와 온도별 최적을 본다.</p>
+  <h3>Strength · contrast</h3>
+  <p>같은 성분 수에서도 온도에 따라 최적 조성이 달라질 수 있음을 보여 준다. 새 핵심 실험은 K 셀이다.</p>
+  <p>He 편의 Ssc와 비교할 때는 정의·계·조건을 먼저 맞춘다.</p>
+  <h3>Papers</h3>
+  <ul class="compact"><li><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/7jaaawj8.md">7jaaawj8</a></li></ul>
+</div>
+
+</section>
+<section class="panel" id="continuity" aria-label="Continuity">
+
+<p class="note">같은 랩 안에서의 이어짐·갈라짐만 봅니다. 연구 트리 완성이 목적이 아닙니다.</p>
+<div class="card">
+<pre style="white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:.84rem;margin:0"># Core 전략 타임라인
+
+연도순은 발표 순서다. 같은 해에 나란히 있어도 영향 계보를 뜻하지는 않는다. 간선은 [`edges.json`](edges.json)을 따른다. 여기서 보는 것은 가계도의 완성도가 아니라, **어느 노드가 이어지고 어디서 질문이 갈라졌는지**다.
+
+| 연도 | 논문 | 그룹 | 이 편이 연 질문 | 앞 편과의 관계 |
+|---:|---|---|---|---|
+| 2020 | `ut3lg8rb` Zhang CCS | NTU Xiaodong Chen | 다용매로 동결·저온 수송을 나눌 수 있는가 | Core 안 선행 편 없음 |
+| 2023 | `e8m328xh` Wang NC | TU Delft RST | 희석 다염으로 배위·계면을 바꿀 수 있는가 | Core 안 선행 편 없음 |
+| 2023 | `ap7fl78t` Wang AM | TU Delft RST | carbonate에서 nitrate 용해와 graphite 수명을 같이 볼 수 있는가 | `e8m328xh`에서 질문이 갈라짐 |
+| 2023 | `nqpsxli7` Kim NE | Stanford Cui | 평균 배위가 비슷해도 응집·수송이 달라지는가 | 다른 그룹 |
+| 2024 | `rqvtd779` Wang AEL | TU Delft RST | PC graphite에서 다염이 co-intercalation을 완화하는가 | Delft 축의 조건 이동 |
+| 2025 | `nwawt6ye` Wang AM | Wuhan Zhejun Li | 같은 성분 수에서 용매 크기가 결과를 바꾸는가 | Delft Wang과 그룹이 다름 |
+| 2025 | `ix4vlfez` Liu ESM | State Grid Hunan | TEP·다염을 산업 셀 안전과 맞출 수 있는가 | 다른 그룹 |
+| 2025 | `9zh77jjv` Zhang AEL | Cheng | 다염을 graphite 충전·3 Ah pouch로 확장할 수 있는가 | 다른 그룹 |
+| 2026 | `udwjk9tv` Xia JACS | Tsinghua Kai Liu | 성분 수가 아니라 염 역할로 고를 수 있는가 | 다른 그룹 |
+| 2026 | `fyer9uhf` Zhang ACS Nano | Qingdao | descriptor 최대와 수명 최대가 같은가 | 다른 Zhang 그룹 |
+| 2026 | `q4ra9alb` Yang JACS | CAS 공동 | 온도별 CIP 평형을 염 조합으로 조절할 수 있는가 | 다른 그룹 |
+| 2026 | `iszjvdm6` Liu AFM | NUIST + Cheng | 염 수를 늘리면 구조·성능이 계속 좋아지는가 | Cheng 축의 조건 이동 |
+| 2026 | `jxh45szf` He MSDE | ECUST | Ssc·S2가 Li 이동도와 어떻게 연결되는가 | 다른 그룹 |
+| 2026 | `7jaaawj8` Luo Joule | Hunan | 성분 수가 같아도 상태 분포와 저온 최적이 달라지는가 | Kim 재분석은 미확정 |
+
+## 연결에서 드러난 점
+
+- **Delft 축.** 같은 연구실 안에서 질문이 갈라진 뒤(`splits`) 전극·용매 조건이 이동했다(`shifts_condition`). 희석 ether → carbonate/nitrate → PC graphite로 **질문이 바뀌는 축**이 보인다. “다염 HEE”라는 한 줄 요약보다, 질문의 이동이 더 직접적인 관찰이다.
+- **Cheng 축.** 교신 Xin-Bing Cheng이 이어지며 graphite/pouch 실용 조건에서 Li-metal·염 수 비단조 질문으로 옮겼다. AFM은 NUIST와 공동 교신이라, 한 연구실만의 직선 계보로만 보이지는 않는다.
+- **단독 노드.** Stanford Cui, Tsinghua Kai Liu, Wuhan, State Grid, NTU, Qingdao, CAS, ECUST, Hunan은 Core 안에서 같은 교신 그룹의 후속이 없다. Core 집합은 한 가계도의 확장보다 **여러 교신 습관의 표본**에 가깝다.
+- **성 함정.** Wang은 Delft와 Wuhan, Zhang은 NTU·Qingdao·Cheng으로 갈린다. 색인 표시명만으로 이은 트리는 교신 연구실과 어긋난다.
+- **미확정 차용.** Luo–Kim `borrows`는 인용 locator가 확인되기 전이다. 지금 단계의 전략 계보에는 넣지 않았다.
+
+## 범위
+
+- 같은 그룹의 연속은 Delft 3편과 Cheng 축에서 확인됐다.
+- 빈 필드·소속 표기 미확인은 남아 있어도, 위에서 확인된 연결 관찰을 바꾸지는 않는다.</pre>
+</div>
+
+</section>
+</main>
+<footer>실험 조건이 다른 수치끼리 순위를 매기지 않습니다.</footer>
+<script>
+
+const ROWS = [{"paper_id": "ut3lg8rb", "year": 2020, "category": "multi-solvent", "main_composition": "LiPF6 + EC/DEC/PC/EMC/EP/EA/MB/BA/MP/PB", "comp_salts": "LiPF6 1 M", "comp_solvents": "EC/DEC/PC/EMC/EP/EA/MB/BA/MP/PB 10 vol% each", "comp_additives": "—", "comp_note": "FEC 첨가량 미기재. 비교군의 동일 FEC 양은 확인되지 않음(UT-01).", "journal": "CCS Chemistry (2021 권호)", "cathode": "LMO", "anode": "LTO", "form_factor": "coin", "lane": "Core", "citation": "Zhang · CCS Chemistry (2021 권호)", "title": "Decimal Solvent-Based High-Entropy Electrolyte Enabling the Extended Survival Temperature of Lithium-Ion Batteries to −130 °C", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ut3lg8rb.md", "multi_salt": 1, "multi_solvent": 10}, {"paper_id": "ddym2ydh", "year": 2022, "category": "multi-salt", "main_composition": "LiNO3/LiDFOB/LiBOB/LiFSI/LiPF6/LiBF4 + EC/DMC + FEC/VC/TFEC", "comp_salts": "LiNO3 0.5 M / LiDFOB 0.2 M / LiBOB 0.2 M / LiFSI 0.6 M / LiPF6 0.05 M / LiBF4 0.03 M", "comp_solvents": "EC:DMC = 2:1 (v/v)", "comp_additives": "FEC 1 vol% / VC 2 vol% / TFEC 3 vol%", "comp_note": "EC:DMC 2:1 부피비. 기재 Li염 합 1.58 M. 첨가제 부피비 최종 분모 미확인.", "journal": "Angewandte Chemie International Edition", "cathode": "NCM622", "anode": "Li-metal", "form_factor": "coin, pouch", "lane": "Following", "citation": "Zhao · Angewandte Chemie International Edition", "title": "Upgrading Carbonate Electrolytes for Ultra-stable Practical Lithium Metal Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ddym2ydh.md", "multi_salt": 6, "multi_solvent": 1}, {"paper_id": "ap7fl78t", "year": 2023, "category": "multi-salt / multi-solvent", "main_composition": "LiPF6/LiFSI/LiTFSI/LiDFOB/LiNO3 + EC/DMC + FEC", "comp_salts": "LiPF6 1 M / LiFSI 0.1 M / LiTFSI 0.1 M / LiDFOB 0.1 M / LiNO3 0.1 M", "comp_solvents": "EC:DMC = 1:1 (v/v)", "comp_additives": "FEC 5 wt%", "comp_note": "EC:DMC 1:1. SI p.3 부피비, MS p.3와 Fig. 1c 질량비. FEC 5%, 기준 미기재.", "journal": "Advanced Materials", "cathode": "NCM811", "anode": "Li-metal, graphite", "form_factor": "—", "lane": "Core", "citation": "Wang · Advanced Materials", "title": "Entropy-Driven Liquid Electrolytes for Lithium Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ap7fl78t.md", "multi_salt": 5, "multi_solvent": 2}, {"paper_id": "e8m328xh", "year": 2023, "category": "multi-salt", "main_composition": "LiFSI/LiTFSI/LiDFOB/LiNO3 + DME", "comp_salts": "LiFSI 0.15 M / LiTFSI 0.15 M / LiDFOB 0.15 M / LiNO3 0.15 M", "comp_solvents": "DME", "comp_additives": "—", "comp_note": "", "journal": "Nature Communications", "cathode": "LFP, NCM811", "anode": "Li-metal", "form_factor": "—", "lane": "Core", "citation": "Wang · Nature Communications", "title": "High entropy liquid electrolytes for lithium batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/e8m328xh.md", "multi_salt": 4, "multi_solvent": 1}, {"paper_id": "nqpsxli7", "year": 2023, "category": "multi-solvent", "main_composition": "LiFSI + DME/DEE/DEGDME/TTE/BTFE", "comp_salts": "LiFSI 1 M", "comp_solvents": "DME:DEE:DEGDME:TTE:BTFE = 2:1:1:18:18 (v/v)", "comp_additives": "—", "comp_note": "", "journal": "Nature Energy", "cathode": "NMC532", "anode": "Cu", "form_factor": "pouch", "lane": "Core", "citation": "Kim · Nature Energy", "title": "High-entropy electrolytes for practical lithium metal batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/nqpsxli7.md", "multi_salt": 1, "multi_solvent": 5}, {"paper_id": "rqvtd779", "year": 2024, "category": "multi-salt", "main_composition": "LiNO3/LiFSI/LiPF6/LiDFOB/LiTFSI + PC + FEC", "comp_salts": "LiNO3 0.2 M / LiFSI 0.2 M / LiPF6 0.2 M / LiDFOB 0.2 M / LiTFSI 0.2 M", "comp_solvents": "PC", "comp_additives": "FEC 5 vol%", "comp_note": "PC는 첨가제 제외 배합 기준. LiNO3를 60–80°C에서 먼저 용해.", "journal": "ACS Energy Letters", "cathode": "NCM811", "anode": "graphite", "form_factor": "coin", "lane": "Core", "citation": "Wang · ACS Energy Letters", "title": "High-Entropy Electrolytes for Lithium-Ion Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/rqvtd779.md", "multi_salt": 5, "multi_solvent": 1}, {"paper_id": "5xxjs4hd", "year": 2025, "category": "multi-salt", "main_composition": "LiTFSI/LiFSI/LiNO3/LiDFOB/LiPF6 + DME", "comp_salts": "LiTFSI 0.15 M / LiFSI 0.15 M / LiNO3 0.15 M / LiDFOB 0.15 M / LiPF6 0.15 M", "comp_solvents": "DME", "comp_additives": "—", "comp_note": "", "journal": "RSC Advances", "cathode": "NCM523", "anode": "Li-metal, graphite", "form_factor": "coin", "lane": "Following", "citation": "Zhao · RSC Advances", "title": "Multi-anion high-entropy electrolytes enabling lithium-ion batteries with enhanced voltage tolerance and wide-temperature operability", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/5xxjs4hd.md", "multi_salt": 5, "multi_solvent": 1}, {"paper_id": "9spurns8", "year": 2025, "category": "multi-salt / multi-solvent", "main_composition": "LiPF6/LiTFSI + EC/DMC", "comp_salts": "LiPF6 / LiTFSI", "comp_solvents": "EC:DMC = 1:1 (v/v)", "comp_additives": "—", "comp_note": "", "journal": "—", "cathode": "NCM523", "anode": "Li-metal", "form_factor": "coin", "lane": "Following", "citation": "Phys. Chem. Chem. Phys.", "title": "Toward a bottom-up understanding of the impact of high-entropy electrolyte components on the charge storage performance of lithium ion batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/9spurns8.md", "multi_salt": 2, "multi_solvent": 2}, {"paper_id": "9zh77jjv", "year": 2025, "category": "multi-salt / multi-solvent", "main_composition": "LiNO3/LiFSI/LiPF6/LiDFOB/LiTFSI + EC/EMC", "comp_salts": "LiNO3 0.2 M / LiFSI 0.2 M / LiPF6 0.2 M / LiDFOB 0.2 M / LiTFSI 0.2 M", "comp_solvents": "EC:EMC = 3:7 (v/v)", "comp_additives": "—", "comp_note": "", "journal": "ACS Energy Letters", "cathode": "NCM523, NCM523 + Li도금Cu기준전극", "anode": "graphite", "form_factor": "coin, pouch", "lane": "Core", "citation": "Zhang · ACS Energy Letters", "title": "High-Entropy Solvation Configurations toward Practical Fast-Charging and Safe Lithium-Ion Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/9zh77jjv.md", "multi_salt": 5, "multi_solvent": 2}, {"paper_id": "ix4vlfez", "year": 2025, "category": "multi-salt / multi-solvent", "main_composition": "LiPF6/LiBF4/LiDFOB/LiFSI/LiNO3 + TEP/EC/EMC/DMC + FEC", "comp_salts": "LiPF6 0.2 M / LiBF4 0.2 M / LiDFOB 0.2 M / LiFSI 0.2 M / LiNO3 0.2 M", "comp_solvents": "TEP:EC:EMC:DMC = 10:3:4:3 (w/w)", "comp_additives": "FEC 5 vol%", "comp_note": "", "journal": "Energy Storage Materials", "cathode": "LFP", "anode": "graphite", "form_factor": "coin, pouch, prismatic", "lane": "Core", "citation": "Liu · Energy Storage Materials", "title": "High-entropy safe electrolyte toward industrial-level lithium-ion battery", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ix4vlfez.md", "multi_salt": 5, "multi_solvent": 4}, {"paper_id": "nwawt6ye", "year": 2025, "category": "multi-solvent", "main_composition": "LiTFSI + MF/MA/MP/TTE + FEC", "comp_salts": "LiTFSI 1 M", "comp_solvents": "MF:MA:MP:TTE = 5:5:6:64 (v/v)", "comp_additives": "FEC 5 wt%", "comp_note": "FEC 질량비 분모 및 첨가 전후 농도 보정 미제시.", "journal": "Advanced Materials", "cathode": "NCM811", "anode": "Li-metal, graphite", "form_factor": "coin, pouch", "lane": "Core", "citation": "Wang · Advanced Materials", "title": "Size-Induced High Entropy Effect for Optimized Electrolyte Design of Lithium-Ion Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/nwawt6ye.md", "multi_salt": 1, "multi_solvent": 4}, {"paper_id": "vyyk8697", "year": 2025, "category": "multi-salt / multi-solvent", "main_composition": "LiPF6/LiFSI/LiTFSI/LiDFOB + EC/DMC/DEC/OTE/TTE", "comp_salts": "LiPF6 0.42 M / LiFSI 0.42 M / LiTFSI 0.1 M / LiDFOB 0.015 M", "comp_solvents": "EC:DMC:DEC:OTE:TTE = 2:6:6:3:3 (v/v)", "comp_additives": "—", "comp_note": "투입 부피비 기준 EC 10 vol%; 본문 10 wt% 표기도 있음. OTE 구조 및 HEE VC 미확인.", "journal": "Small", "cathode": "NCM811", "anode": "graphite", "form_factor": "pouch", "lane": "Following", "citation": "Hou | Small", "title": "EC-Less High-Entropy Electrolytes Enabling High-Safety and Durable Ni-Rich Lithium-Ion Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/vyyk8697.md", "multi_salt": 4, "multi_solvent": 5}, {"paper_id": "3kq85mta", "year": 2026, "category": "multi-salt / multi-solvent", "main_composition": "LiFSI/LiTFSI/LiDFOB/LiBF4/LiPF6 + DME/TTE", "comp_salts": "LiFSI 0.4 M / LiTFSI 0.4 M / LiDFOB 0.4 M / LiBF4 0.4 M / LiPF6 0.4 M", "comp_solvents": "DME:TTE = 1:1 (v/v)", "comp_additives": "—", "comp_note": "", "journal": "Energy Storage Materials", "cathode": "NCM811", "anode": "Li-metal", "form_factor": "coin, pouch", "lane": "Following", "citation": "Li | Energy Storage Materials", "title": "Entropy driven solvation structure stabilization for high-voltage and wide-temperature lithium metal batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/3kq85mta.md", "multi_salt": 5, "multi_solvent": 2}, {"paper_id": "7jaaawj8", "year": 2026, "category": "—", "main_composition": "KFSI + DMSO/H2O", "comp_salts": "KFSI 10 m", "comp_solvents": "DMSO:H2O = 1:10 (mol/mol)", "comp_additives": "—", "comp_note": "DMSO:H2O = 0.10:1 몰비. KFSI 10 mol/kg 원문 표기, 질량 분모 미재구성.", "journal": "Joule", "cathode": "PTCDI", "anode": "PBA", "form_factor": "pouch", "lane": "Core", "citation": "Luo · Joule", "title": "Solvation-configurational entropy governs interfacial kinetics in low-temperature batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/7jaaawj8.md", "multi_salt": 0, "multi_solvent": 0}, {"paper_id": "fyer9uhf", "year": 2026, "category": "multi-salt / multi-solvent", "main_composition": "LiPF6/LiDFBOP/LiTFSI/LiDFOB + MP/FEC", "comp_salts": "LiPF6 0.7 M / LiDFBOP 0.1 M / LiTFSI 0.1 M / LiDFOB 0.1 M", "comp_solvents": "MP:FEC = 9:1 (v/v)", "comp_additives": "—", "comp_note": "", "journal": "ACS Nano", "cathode": "NCM9055, NCM955 (Fig. 3 및 Methods)", "anode": "graphite", "form_factor": "pouch", "lane": "Core", "citation": "Zhang · ACS Nano", "title": "Taming the Temperature Extremes: An Entropy-Regulated Electrolyte for Wide-Temperature Lithium-Ion Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/fyer9uhf.md", "multi_salt": 4, "multi_solvent": 2}, {"paper_id": "ibhmvxl4", "year": 2026, "category": "multi-salt / multi-solvent", "main_composition": "LiPF6/LiDFOB + PC/BN/AN/EMC/FEC", "comp_salts": "LiPF6 1 M / LiDFOB 0.1 M", "comp_solvents": "PC:BN:AN:EMC:FEC = 3:1:1:3:2 (v/v)", "comp_additives": "—", "comp_note": "", "journal": "Small Structures", "cathode": "NMC622", "anode": "graphite", "form_factor": "coin, pouch", "lane": "Following", "citation": "Yeo | Small Structures", "title": "Fast Solvation Dynamics Enabled by High Entropy Electrolyte Design for Low Temperature Lithium-Ion Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ibhmvxl4.md", "multi_salt": 2, "multi_solvent": 5}, {"paper_id": "iszjvdm6", "year": 2026, "category": "multi-solvent", "main_composition": "LiPF6 + EC/EMC/DMC", "comp_salts": "LiPF6 1 M", "comp_solvents": "EC:EMC:DMC = 1:1:1 (v/v)", "comp_additives": "—", "comp_note": "", "journal": "Advanced Functional Materials", "cathode": "NCM523", "anode": "Li-metal", "form_factor": "coin", "lane": "Core", "citation": "Liu · Advanced Functional Materials", "title": "Entropy Regulation Quantified via Solvation Chemistry of Nonaqueous Electrolyte for Robust Lithium-Metal Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/iszjvdm6.md", "multi_salt": 1, "multi_solvent": 3}, {"paper_id": "jxh45szf", "year": 2026, "category": "multi-salt / multi-solvent", "main_composition": "LiPF6/LiTFSI/LiDFOB/LiFSI/LiNO3 + EC/EMC/DMC + FEC", "comp_salts": "LiPF6 0.6 M / LiTFSI 0.1 M / LiDFOB 0.1 M / LiFSI 0.1 M / LiNO3 0.1 M", "comp_solvents": "EC:EMC:DMC = 1:1:1 (v/v)", "comp_additives": "FEC 5 wt%", "comp_note": "FEC 5% 원문 표기, 단위·분모 미확인.", "journal": "Molecular Systems Design & Engineering", "cathode": "NCM811", "anode": "Li-metal", "form_factor": "—", "lane": "Core", "citation": "He · Molecular Systems Design & Engineering", "title": "Bridging thermodynamics and ion transport in lithium batteries via molecular design of high-entropy electrolytes", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/jxh45szf.md", "multi_salt": 5, "multi_solvent": 3}, {"paper_id": "m6ti3vj4", "year": 2026, "category": "multi-salt / multi-solvent", "main_composition": "LiPF6/LiTFSI/LiNO3/LiDFOB/LiFSI + MP/FEC", "comp_salts": "LiPF6 0.2 M / LiTFSI 0.2 M / LiNO3 0.2 M / LiDFOB 0.2 M / LiFSI 0.2 M", "comp_solvents": "MP:FEC = 4:1 (v/v)", "comp_additives": "—", "comp_note": "", "journal": "Materials Horizons", "cathode": "NCM523", "anode": "graphite", "form_factor": "—", "lane": "Following", "citation": "Liu | Materials Horizons", "title": "Anion–solvent synergistic modulation enables high-entropy solvation structures for ultra-low-temperature and high-rate lithium ion batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/m6ti3vj4.md", "multi_salt": 5, "multi_solvent": 2}, {"paper_id": "q4ra9alb", "year": 2026, "category": "multi-salt / multi-solvent", "main_composition": "LiPF6/LiTFSI + FEC/DEC + LiBOB/LiPO2F2", "comp_salts": "LiPF6 0.5 M / LiTFSI 0.5 M", "comp_solvents": "FEC:DEC = 1:7 (v/v)", "comp_additives": "LiBOB 1.5 wt% / LiPO2F2 1 wt%", "comp_note": "", "journal": "JACS", "cathode": "NCM9055", "anode": "Si/C", "form_factor": "pouch", "lane": "Core", "citation": "Yang · JACS", "title": "Tuning the Thermodynamic Equilibrium of Electrolyte Solvation Structures via Formation Entropy for Wide-Temperature Lithium-Ion Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/q4ra9alb.md", "multi_salt": 2, "multi_solvent": 2}, {"paper_id": "qllt5ywg", "year": 2026, "category": "multi-salt / multi-solvent", "main_composition": "LiPF6/LiDFOB + FEC/FEMC/HFE/TCDI", "comp_salts": "LiPF6 1 M / LiDFOB 0.1 M", "comp_solvents": "FEC:FEMC:HFE:TCDI = 50:50:50:1 (v/v)", "comp_additives": "—", "comp_note": "TCDI 최종 질량분율 미확인.", "journal": "Nano Materials Science", "cathode": "LRMO", "anode": "Li-metal", "form_factor": "coin", "lane": "Following", "citation": "Che · Nano Materials Science", "title": "Entropic electrolyte engineering for stabilizing the cathode-electrolyte interphase in high-voltage lithium-rich cathodes", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/qllt5ywg.md", "multi_salt": 2, "multi_solvent": 4}, {"paper_id": "shv9mftx", "year": 2026, "category": "multi-solvent", "main_composition": "LiPF6 + FEC/DFEA/FEMC/MTFA/PFPN", "comp_salts": "LiPF6 1 M", "comp_solvents": "FEC:DFEA:FEMC:MTFA:PFPN = 2:3:3:3:1 (v/v)", "comp_additives": "—", "comp_note": "저자 조성 숫자를 부피 혼합비로 기록.", "journal": "Energy Storage Materials", "cathode": "NCM811", "anode": "Li-metal", "form_factor": "coin, pouch", "lane": "Following", "citation": "Ni · Energy Storage Materials", "title": "Nonflammable F-rich high-entropy electrolytes with manipulated solvent coordination for intrinsically safe and high-energy lithium metal batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/shv9mftx.md", "multi_salt": 1, "multi_solvent": 5}, {"paper_id": "udwjk9tv", "year": 2026, "category": "multi-salt / multi-solvent", "main_composition": "LiTFA/LiPO2F2/LiNO3 + EC/DEC", "comp_salts": "LiTFA 0.4 M / LiPO2F2 0.4 M / LiNO3 0.1 M", "comp_solvents": "EC:DEC = 1:1 (v/v)", "comp_additives": "—", "comp_note": "", "journal": "JACS", "cathode": "NCM811", "anode": "Li-metal", "form_factor": "—", "lane": "Core", "citation": "Xia · JACS", "title": "Rational Lithium Salt Selection Principle for Designing High-Entropy Electrolytes toward High-Performance Lithium Metal Batteries", "brief": "https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/udwjk9tv.md", "multi_salt": 3, "multi_solvent": 2}];
+let sortKey = "year";
+let sortDir = 1; // ascending default
+const expanded = new Set();
+
+const el = {
+  tbody: document.getElementById("dash-body"),
+  cards: document.getElementById("dash-cards"),
+  empty: document.getElementById("dash-empty"),
+  count: document.getElementById("dash-count"),
+  hint: document.getElementById("filter-hint"),
+  q: document.getElementById("f-q"),
+  lane: document.getElementById("f-lane"),
+  category: document.getElementById("f-category"),
+  reset: document.getElementById("f-reset"),
+};
+
+function filtersActive() {
+  return Boolean((el.q.value || "").trim() || el.lane.value || el.category.value);
+}
+
+function updateFilterHint() {
+  if (!el.hint) return;
+  el.hint.textContent = filtersActive() ? "(active)" : "";
+}
+
+function activeFilters(row) {
+  const q = (el.q.value || "").trim().toLowerCase();
+  if (q) {
+    const blob = [row.citation, row.journal, row.main_composition, row.cathode, row.anode, row.title]
+      .join(" ").toLowerCase();
+    if (!blob.includes(q)) return false;
+  }
+  if (el.lane.value && row.lane !== el.lane.value) return false;
+  if (el.category.value) {
+    const tags = String(row.category || "").split(" / ").map(s => s.trim()).filter(Boolean);
+    if (!tags.includes(el.category.value)) return false;
+  }
+  return true;
+}
+
+function cmp(a, b) {
+  const av = a[sortKey];
+  const bv = b[sortKey];
+  if (av == null && bv == null) return a.paper_id < b.paper_id ? -1 : 1;
+  if (av == null) return 1;
+  if (bv == null) return -1;
+  if (typeof av === "number" && typeof bv === "number") return (av - bv) * sortDir;
+  return String(av).localeCompare(String(bv), undefined, {numeric: true}) * sortDir
+    || a.paper_id.localeCompare(b.paper_id);
+}
+
+function chipCategory(cat) {
+  if (!cat || cat === "—") return "—";
+  return cat.split(" / ").map(t => `<span class="chip cat">${escapeHtml(t)}</span>`).join("");
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+
+function citeBlock(r) {
+  const tip = escapeHtml(r.title || "");
+  return `<div class="cite">
+    <a href="${escapeHtml(r.brief)}">${escapeHtml(r.citation)}</a>
+    <button type="button" class="info" aria-label="Title">i<span class="tip">${tip}</span></button>
+  </div>`;
+}
+
+function compBlocks(r) {
+  const note = r.comp_note
+    ? `<p class="note" style="margin:.4rem 0 0;padding:0;border:0;background:none;max-width:none">${escapeHtml(r.comp_note)}</p>`
+    : "";
+  return `<div class="comp-blocks">
+    <div class="comp-block"><strong>Salt</strong><div class="val">${escapeHtml(r.comp_salts || "—")}</div></div>
+    <div class="comp-block"><strong>Solvent</strong><div class="val">${escapeHtml(r.comp_solvents || "—")}</div></div>
+    <div class="comp-block"><strong>Additive</strong><div class="val">${escapeHtml(r.comp_additives || "—")}</div></div>
+  </div>${note}`;
+}
+
+function placeTip(btn) {
+  const tip = btn.querySelector(".tip");
+  if (!tip) return;
+  tip.style.left = "0px";
+  tip.style.top = "0px";
+  const margin = 8;
+  const r = btn.getBoundingClientRect();
+  const tw = tip.offsetWidth || Math.min(352, window.innerWidth - 2 * margin);
+  const th = tip.offsetHeight || 48;
+  let left = r.left + r.width / 2 - tw / 2;
+  left = Math.max(margin, Math.min(left, window.innerWidth - tw - margin));
+  let top = r.bottom + 6;
+  if (top + th > window.innerHeight - margin) {
+    top = Math.max(margin, r.top - th - 6);
+  }
+  tip.style.left = left + "px";
+  tip.style.top = top + "px";
+}
+
+function clearTips(except) {
+  document.querySelectorAll(".info").forEach(n => {
+    if (n === except) return;
+    n.classList.remove("open", "show-tip");
+  });
+}
+
+function render() {
+  const filtered = ROWS.filter(activeFilters).sort(cmp);
+  el.count.textContent = filtered.length + " papers";
+  el.tbody.innerHTML = filtered.map(r => {
+    const open = expanded.has(r.paper_id);
+    return `<tr class="comp-row" data-id="${escapeHtml(r.paper_id)}">
+      <td class="num">${r.year == null ? "—" : r.year}</td>
+      <td>${chipCategory(r.category)}</td>
+      <td class="comp" data-id="${escapeHtml(r.paper_id)}" title="Click to expand concentrations" aria-expanded="${open ? "true" : "false"}"><div class="comp-line">
+        <span class="comp-toggle" aria-hidden="true">${open ? "▾" : "▸"}</span>
+        <span class="comp-text">${escapeHtml(r.main_composition)}</span>
+      </div></td>
+      <td>${escapeHtml(r.journal)}</td>
+      <td>${escapeHtml(r.cathode)}</td>
+      <td>${escapeHtml(r.anode)}</td>
+      <td>${escapeHtml(r.form_factor)}</td>
+      <td><span class="chip ${r.lane.toLowerCase()}">${escapeHtml(r.lane)}</span></td>
+      <td>${citeBlock(r)}</td>
+    </tr>
+    <tr class="comp-detail" data-id="${escapeHtml(r.paper_id)}" ${open ? "" : "hidden"}>
+      <td colspan="9">${compBlocks(r)}</td>
+    </tr>`;
+  }).join("");
+  el.cards.innerHTML = filtered.map(r => {
+    const open = expanded.has(r.paper_id);
+    return `<article class="paper-card" data-id="${escapeHtml(r.paper_id)}">
+      <div class="pc-top">
+        <span class="pc-year">${r.year == null ? "—" : r.year}</span>
+        <span class="chip ${r.lane.toLowerCase()}">${escapeHtml(r.lane)}</span>
+        ${chipCategory(r.category)}
+      </div>
+      <div class="pc-cite">${citeBlock(r)}</div>
+      <dl>
+        <dt>Main composition</dt><dd>${escapeHtml(r.main_composition)}</dd>
+        <dt>Journal</dt><dd>${escapeHtml(r.journal)}</dd>
+        <dt>Cathode</dt><dd>${escapeHtml(r.cathode)}</dd>
+        <dt>Anode</dt><dd>${escapeHtml(r.anode)}</dd>
+        <dt>Form factor</dt><dd>${escapeHtml(r.form_factor)}</dd>
+      </dl>
+      <button type="button" class="comp-expand-btn" data-id="${escapeHtml(r.paper_id)}" aria-expanded="${open ? "true" : "false"}">
+        <span>Concentrations</span><span class="chev">${open ? "▾" : "▸"}</span>
+      </button>
+      <div class="comp-expand-panel" data-id="${escapeHtml(r.paper_id)}" ${open ? "" : "hidden"}>
+        ${compBlocks(r)}
+      </div>
+    </article>`;
+  }).join("");
+  el.empty.hidden = filtered.length > 0;
+  updateFilterHint();
+  document.querySelectorAll("th[data-key] .sort").forEach(n => n.textContent = "");
+  const mark = document.querySelector(`th[data-key="${sortKey}"] .sort`);
+  if (mark) mark.textContent = sortDir > 0 ? "▲" : "▼";
+}
+
+function resetFilters() {
+  el.q.value = "";
+  el.lane.value = "";
+  el.category.value = "";
+  render();
+}
+
+function toggleExpand(id) {
+  if (!id) return;
+  if (expanded.has(id)) expanded.delete(id);
+  else expanded.add(id);
+  render();
+}
+
+function showPanel(id) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === id));
+  document.querySelectorAll("nav.tabs button").forEach(b => {
+    b.setAttribute("aria-selected", b.dataset.panel === id ? "true" : "false");
+  });
+  history.replaceState(null, "", "#" + id);
+}
+
+document.querySelectorAll("nav.tabs button").forEach(btn => {
+  btn.addEventListener("click", () => showPanel(btn.dataset.panel));
+});
+
+document.querySelectorAll("th[data-key]").forEach(th => {
+  th.addEventListener("click", () => {
+    const key = th.dataset.key;
+    if (sortKey === key) sortDir *= -1;
+    else { sortKey = key; sortDir = key === "year" ? 1 : 1; }
+    render();
+  });
+});
+
+["q","lane","category"].forEach(id => {
+  el[id].addEventListener("input", render);
+  el[id].addEventListener("change", render);
+});
+el.reset.addEventListener("click", resetFilters);
+
+document.addEventListener("click", (e) => {
+  const expandBtn = e.target.closest(".comp-expand-btn");
+  if (expandBtn) {
+    e.preventDefault();
+    toggleExpand(expandBtn.dataset.id);
+    return;
+  }
+  const cell = e.target.closest("td.comp");
+  if (cell) {
+    e.preventDefault();
+    toggleExpand(cell.dataset.id);
+    return;
+  }
+  const btn = e.target.closest(".info");
+  clearTips(btn);
+  if (btn) {
+    e.preventDefault();
+    const willOpen = !btn.classList.contains("open");
+    btn.classList.toggle("open", willOpen);
+    btn.classList.toggle("show-tip", willOpen);
+    if (willOpen) placeTip(btn);
+    return;
+  }
+  clearTips();
+});
+
+document.addEventListener("pointerenter", (e) => {
+  const btn = e.target.closest && e.target.closest(".info");
+  if (!btn) return;
+  btn.classList.add("show-tip");
+  placeTip(btn);
+}, true);
+
+document.addEventListener("pointerleave", (e) => {
+  const btn = e.target.closest && e.target.closest(".info");
+  if (!btn || btn.classList.contains("open")) return;
+  btn.classList.remove("show-tip");
+}, true);
+
+window.addEventListener("resize", () => {
+  document.querySelectorAll(".info.open, .info.show-tip").forEach(placeTip);
+});
+
+const hash = (location.hash || "#dashboard").replace(/^#/, "") || "dashboard";
+const allowed = new Set(["dashboard","directions","groups","continuity"]);
+showPanel(allowed.has(hash) ? hash : "dashboard");
+render();
+
+</script>
+</body>
+</html>
