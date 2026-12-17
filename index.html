@@ -360,6 +360,138 @@ table.dash tr.comp-detail td {
 .card h3 { margin: 1rem 0 .35rem; font-size: 1rem; }
 .meta { color: var(--muted); font-size: .86rem; }
 ul.compact { margin: .3rem 0; padding-left: 1.05rem; }
+
+/* Directions: P2 era bands (PC) + P1 vertical spine */
+.dir-bands {
+  display: none;
+  gap: .55rem;
+  margin: 0 0 1.1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: .15rem;
+}
+.dir-band {
+  flex: 1 1 0;
+  min-width: 8.5rem;
+  max-width: 14rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  padding: .65rem .7rem;
+  text-decoration: none;
+  color: inherit;
+  scroll-snap-align: start;
+}
+.dir-band:hover { border-color: var(--accent); }
+.dir-band .yb {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--accent);
+  margin: 0 0 .2rem;
+}
+.dir-band .bt {
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 .35rem;
+}
+.dir-band .bc { margin: 0; }
+.dir-spine {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  max-width: 46rem;
+}
+.dir-era {
+  position: relative;
+  margin: 0 0 1.35rem;
+  padding: 0 0 0 .85rem;
+}
+.dir-era::before {
+  content: "";
+  position: absolute;
+  left: -1.28rem;
+  top: .35rem;
+  width: .72rem;
+  height: .72rem;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid #fffcf6;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+.dir-era-head { margin: 0 0 .55rem; }
+.dir-era-head .ey {
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  font-size: 1.05rem;
+  color: var(--accent);
+  margin-right: .35rem;
+}
+.dir-era-head .et {
+  font-weight: 650;
+  font-size: 1.02rem;
+}
+.dir-era-finding {
+  margin: .25rem 0 .45rem;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.dir-chips { margin: .2rem 0 .45rem; }
+.chip.strat {
+  background: #e8f0ea;
+  color: var(--ink);
+  font-size: .72rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 550;
+}
+.chip.strat.multi-salt { background: #d9eadf; }
+.chip.strat.multi-solvent { background: #dde4f0; }
+.chip.strat.electrode-fit { background: #ebe3d6; }
+.dir-papers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+.dir-paper {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: .65rem .75rem;
+}
+.dir-paper .dp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .55rem;
+  margin: 0 0 .25rem;
+}
+.dir-paper .dp-label {
+  font-weight: 650;
+  font-size: .95rem;
+}
+.dir-paper .dp-group {
+  color: var(--muted);
+  font-size: .82rem;
+}
+.dir-paper .dp-finding {
+  margin: .15rem 0 0;
+  font-size: .88rem;
+  line-height: 1.4;
+}
+.dir-paper .lane-tag {
+  font-size: .7rem;
+  font-weight: 600;
+  color: #3a4a78;
+  background: #d5dced;
+  padding: .08rem .4rem;
+  border-radius: 999px;
+}
 .table-wrap.nested { min-width: 0; margin-top: .45rem; overflow-x: auto; }
 .table-wrap.nested table { min-width: 28rem; width: 100%; border-collapse: collapse; font-size: .9rem; }
 .table-wrap.nested th, .table-wrap.nested td {
@@ -501,6 +633,10 @@ footer {
 }
 @media (min-width: 901px) {
   .card-list { display: none !important; }
+  .dir-bands {
+    display: flex;
+    scroll-snap-type: x proximity;
+  }
 }
 @media (max-width: 520px) {
   header { padding: .75rem .7rem .55rem; }
@@ -578,7 +714,7 @@ footer {
   <p class="empty" id="dash-empty" hidden>No papers match the current filters.</p>
 </section>
 <section class="panel" id="directions" aria-label="Directions">
-<p class="note">여러 연구실이 함께 다루는 질문 축을 정리한 발전 방향입니다.</p><div class="card"><h2>1. 역할·분포·상태</h2><p>성분 수만으로는 결과가 정해지지 않는다는 질문이 여러 연구실에서 반복된다.</p><p>교신 그룹이 다섯으로 갈린다. 한 랩의 고유 스토리보다 공유된 질문에 가깝다.</p><div class="table-wrap nested"><table><thead><tr><th>Paper</th><th>Group</th><th>Question</th></tr></thead><tbody><tr><td>Xia JACS 2026</td><td>Tsinghua Kai Liu</td><td>염 역할로 조성을 고를 수 있는가</td></tr><tr><td>Kim NE 2023</td><td>Stanford Cui</td><td>평균 배위가 비슷해도 응집·수송이 달라지는가</td></tr><tr><td>Luo Joule 2026</td><td>Hunan Gao–Lu</td><td>성분 수가 같아도 상태 분포와 저온 최적이 달라지는가</td></tr><tr><td>Liu AFM 2026</td><td>NUIST + Cheng</td><td>염 수를 늘리면 구조·성능이 계속 좋아지는가</td></tr><tr><td>He MSDE 2026</td><td>ECUST</td><td>Ssc·S2가 Li 이동도와 어떻게 연결되는가</td></tr></tbody></table></div></div><div class="card"><h2>2. 용매·희석·공용매</h2><p>용매 종류·크기·희석 조건을 바꾸며 같은 ‘다성분’을 다시 묻는다.</p><p>Delft 안에서는 질문이 이어지고, Wuhan·NTU는 다른 교신에서 같은 계열의 질문을 연다.</p><div class="table-wrap nested"><table><thead><tr><th>Paper</th><th>Group</th><th>Question</th></tr></thead><tbody><tr><td>Wang NC 2023</td><td>TU Delft RST</td><td>희석 다염으로 배위·계면을 바꿀 수 있는가</td></tr><tr><td>Wang AM 2023</td><td>TU Delft RST</td><td>carbonate에서 nitrate 용해와 graphite 수명</td></tr><tr><td>Wang AM 2025</td><td>Wuhan Zhejun Li</td><td>같은 성분 수에서 용매 크기가 결과를 바꾸는가</td></tr><tr><td>Zhang CCS 2020</td><td>NTU Chen</td><td>다용매로 동결·저온 수송을 나눌 수 있는가</td></tr></tbody></table></div></div><div class="card"><h2>3. graphite·공삽입·충전</h2><p>흑연 쪽 공삽입·충전·실용 포맷이 다염 설계의 시험대가 된다.</p><p>Delft와 Cheng이 다른 교신으로 같은 전극 문제에 닿는다.</p><div class="table-wrap nested"><table><thead><tr><th>Paper</th><th>Group</th><th>Question</th></tr></thead><tbody><tr><td>Wang AEL 2024</td><td>TU Delft RST</td><td>PC graphite에서 다염이 co-intercalation을 완화하는가</td></tr><tr><td>Zhang AEL 2025</td><td>Cheng</td><td>다염을 graphite 충전·3 Ah pouch로 확장할 수 있는가</td></tr><tr><td>Liu MH 2026</td><td>NUIST–Cheng (후보)</td><td>작은 ester·저온 graphite</td></tr></tbody></table></div></div><div class="card"><h2>4. 계면·안전·실용 셀</h2><p>산업·파우치·안전 조건이 다염·다용매 해석의 범위를 바꾼다.</p><p>대학 연구실과 산업 소속이 섞여 있다.</p><div class="table-wrap nested"><table><thead><tr><th>Paper</th><th>Group</th><th>Question</th></tr></thead><tbody><tr><td>Liu ESM 2025</td><td>State Grid Hunan</td><td>TEP·다염을 산업 셀 안전과 맞출 수 있는가</td></tr><tr><td>Zhang AEL 2025</td><td>Cheng</td><td>3 Ah pouch에서의 확장</td></tr><tr><td>Zhang ACS Nano 2026</td><td>Qingdao</td><td>descriptor 최대와 수명 최대가 같은가</td></tr></tbody></table></div></div><div class="card"><h2>5. 온도·평형</h2><p>온도에 따른 평형·최적점이 염 조합과 함께 움직인다.</p><p>연구 트리의 랩 안 연속(Delft, Cheng)은 위 방향 중 일부만 덮는다.</p><p>트리에서 특정 그룹만 따라가면, 역할·분포·온도처럼 **여러 랩에 걸친 방향**이 한 그룹의 습관처럼 보일 수 있다.</p><p>그래서 트리는 주 지도가 아니라, 편향 점검용 백데이터로 둔다.</p><div class="table-wrap nested"><table><thead><tr><th>Paper</th><th>Group</th><th>Question</th></tr></thead><tbody><tr><td>Yang JACS 2026</td><td>CAS 공동</td><td>온도별 CIP 평형을 염 조합으로 조절할 수 있는가</td></tr><tr><td>Luo Joule 2026</td><td>Hunan Gao–Lu</td><td>상태 분포와 저온 최적</td></tr><tr><td>Zhang CCS 2020</td><td>NTU Chen</td><td>동결·저온 수송</td></tr></tbody></table></div></div>
+<p class="note">다성분 전해질에서 전략과 질문이 연도별로 어떻게 옮겨갔는지, 각 단계의 핵심 연구를 따라갑니다.</p><div class="dir-bands" aria-label="Era roadmap"><a class="dir-band" href="#era-e1"><div class="yb">2020</div><div class="bt">다용매 · 동결과 저온 수송</div><div class="bc dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div></a><a class="dir-band" href="#era-e2"><div class="yb">2023</div><div class="bt">희석 다염 · 배위 너머의 응집</div><div class="bc dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span></div></a><a class="dir-band" href="#era-e3"><div class="yb">2024</div><div class="bt">흑연 공삽입 시험대</div><div class="bc dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div></a><a class="dir-band" href="#era-e4"><div class="yb">2025</div><div class="bt">용매 크기 · 안전 · 파우치 규모</div><div class="bc dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span><span class="chip strat electrode-fit">electrode-fit</span></div></a><a class="dir-band" href="#era-e5"><div class="yb">2026</div><div class="bt">염 역할 · 상태 분포 · 온도 평형</div><div class="bc dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span><span class="chip strat electrode-fit">electrode-fit</span></div></a></div><ol class="dir-spine" aria-label="Directions timeline"><li class="dir-era" id="era-e1"><div class="dir-era-head"><span class="ey">2020</span><span class="et">다용매 · 동결과 저온 수송</span></div><p class="dir-era-finding">다용매 혼합에서 동결 억제와 저온 수송을 나눠 보는 전략이 등장한다.</p><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><ul class="dir-papers"><li class="dir-paper"><div class="dp-top"><span class="dp-label">Zhang CCS 2020</span><span class="dp-group">NTU Chen</span></div><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><p class="dp-finding">다종 용매 설계로 저온에서도 액상을 유지하고 이온 이동과 셀 용량을 유지할 수 있었다.</p></li></ul></li><li class="dir-era" id="era-e2"><div class="dir-era-head"><span class="ey">2023</span><span class="et">희석 다염 · 배위 너머의 응집</span></div><p class="dir-era-finding">희석 다염이 배위와 계면을 함께 바꾸며, 평균 배위만으로는 응집·수송이 설명되지 않는다는 관찰이 열린다.</p><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span></div><ul class="dir-papers"><li class="dir-paper"><div class="dp-top"><span class="dp-label">Wang NC 2023</span><span class="dp-group">TU Delft RST</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span></div><p class="dp-finding">다종 염 설계로 낮은 총 농도에서도 수송과 Li 계면을 바꿀 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Wang AM 2023</span><span class="dp-group">TU Delft RST</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><p class="dp-finding">다종 염 설계로 nitrate를 액상에 유지하며 계면과 셀 수명을 개선할 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Kim NE 2023</span><span class="dp-group">Stanford Cui</span></div><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><p class="dp-finding">다종 용매 설계로 국소 배위 평균은 유지한 채 응집 규모와 Li+ 확산을 바꿀 수 있었다.</p></li></ul></li><li class="dir-era" id="era-e3"><div class="dir-era-head"><span class="ey">2024</span><span class="et">흑연 공삽입 시험대</span></div><p class="dir-era-finding">PC graphite 공삽입이 다염 설계를 검증하는 전극 시험대로 올라온다.</p><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><ul class="dir-papers"><li class="dir-paper"><div class="dp-top"><span class="dp-label">Wang AEL 2024</span><span class="dp-group">TU Delft RST</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><p class="dp-finding">다종 염 설계로 PC 흑연의 공삽입을 줄이고 SEI를 바꿀 수 있었다.</p></li></ul></li><li class="dir-era" id="era-e4"><div class="dir-era-head"><span class="ey">2025</span><span class="et">용매 크기 · 안전 · 파우치 규모</span></div><p class="dir-era-finding">용매 분자 크기와 산업·Ah급 셀 조건이 다염·다용매 해석의 범위를 넓힌다.</p><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span><span class="chip strat electrode-fit">electrode-fit</span></div><ul class="dir-papers"><li class="dir-paper"><div class="dp-top"><span class="dp-label">Wang AM 2025</span><span class="dp-group">Wuhan Zhejun Li</span></div><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><p class="dp-finding">다종 용매 설계로 같은 성분 수에서도 배위 교환과 저온 수송을 바꿀 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Liu ESM 2025</span><span class="dp-group">State Grid Hunan</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><p class="dp-finding">다종 염·2단 주액 설계로 고함량 TEP에서도 흑연 효율과 장기 용량을 끌어올릴 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Zhang AEL 2025</span><span class="dp-group">Cheng</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><p class="dp-finding">다종 염 설계로 벌크 전도도보다 전극 분극과 고율 충전을 개선할 수 있었다.</p></li></ul></li><li class="dir-era" id="era-e5"><div class="dir-era-head"><span class="ey">2026</span><span class="et">염 역할 · 상태 분포 · 온도 평형</span></div><p class="dir-era-finding">성분 수 너머의 염 역할, 상태 분포, 온도별 평형, 지표와 수명의 어긋남이 여러 연구실에서 동시에 커진다.</p><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span><span class="chip strat electrode-fit">electrode-fit</span></div><ul class="dir-papers"><li class="dir-paper"><div class="dp-top"><span class="dp-label">Xia JACS 2026</span><span class="dp-group">Tsinghua Kai Liu</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span></div><p class="dp-finding">다종 염 설계로 탄산염 용해와 Li 금속-NCM811 수명을 함께 맞출 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Zhang ACS Nano 2026</span><span class="dp-group">Qingdao</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span></div><p class="dp-finding">다종 염 분율 설계로 배위 지표와 셀 수명을 함께 맞출 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Yang JACS 2026</span><span class="dp-group">CAS 공동</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span></div><p class="dp-finding">다종 염 설계로 온도 응답이 다른 음이온을 조합해 배위 변화를 줄일 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Liu AFM 2026</span><span class="dp-group">NUIST + Cheng</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span></div><p class="dp-finding">다종 염 설계로 배위 조합을 확인한 뒤 셀 수명을 끌어올릴 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">He MSDE 2026</span><span class="dp-group">ECUST</span></div><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><p class="dp-finding">다종 용매 설계로 배위 상태 분포와 Li+ 확산을 함께 읽을 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Luo Joule 2026</span><span class="dp-group">Hunan Gao–Lu</span></div><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><p class="dp-finding">다종 용매 설계로 온도별 배위 분포와 저온 계면 응답을 맞출 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Liu MH 2026</span><span class="lane-tag">Following</span><span class="dp-group">NUIST–Cheng</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><p class="dp-finding">작은 ester·다종 염 설계로 graphite 저온 수명과 배위·계면 관찰을 함께 맞출 수 있었다.</p></li></ul></li></ol>
 </section>
 <section class="panel" id="groups" aria-label="Groups">
 <p class="note">교신저자 소속 연구실별로 논문이 어떻게 묶이는지 보여 줍니다. 그룹 해석의 편향을 점검하는 백데이터로 쓰입니다.</p>
