@@ -44,6 +44,20 @@ header {
   backdrop-filter: blur(8px);
   position: sticky; top: 0; z-index: 5;
 }
+.head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.credit {
+  flex: 0 0 auto;
+  margin: .2rem 0 0;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
 header h1 {
   margin: 0 0 .45rem;
   font-size: clamp(1.2rem, 3.2vw, 1.6rem);
@@ -120,8 +134,9 @@ main { padding: 1rem clamp(.75rem, 3vw, 2rem) 2.75rem; }
 .filter-panel > summary::-webkit-details-marker { display: none; }
 .filter-panel > summary::before {
   content: "▸ ";
-  color: var(--muted);
+  color: var(--accent);
   font-weight: 400;
+  font-size: 1.2em;
 }
 .filter-panel[open] > summary::before { content: "▾ "; }
 .filter-panel > summary .filter-hint {
@@ -191,7 +206,7 @@ table.dash {
   border-collapse: collapse;
   width: 100%;
   min-width: 62rem;
-  font-size: .95rem;
+  font-size: .82rem;
 }
 table.dash th, table.dash td {
   padding: .65rem .7rem;
@@ -225,9 +240,16 @@ table.dash th .sort {
 table.dash tbody tr.comp-row:nth-child(4n+1) td { background: #f7faf8; }
 table.dash tr.comp-row:hover td { background: #eef6f1; }
 table.dash tr.comp-detail td {
-  background: #f3f7f5;
-  padding: .55rem .75rem .75rem;
+  background: #dce9e1;
+  box-shadow: inset 4px 0 0 var(--accent);
+  padding: .6rem .85rem .75rem 1.1rem;
   border-bottom: 1px solid var(--line);
+}
+table.dash tr.comp-detail .comp-block {
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: .3rem;
+  padding: .4rem .55rem;
 }
 .comp-line {
   display: flex;
@@ -239,14 +261,14 @@ table.dash tr.comp-detail td {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.45rem;
-  height: 1.45rem;
-  margin-top: .05rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-top: -.15rem;
   border: 1px solid var(--line);
   border-radius: .3rem;
   background: #eef4f0;
-  color: var(--ink);
-  font-size: .72rem;
+  color: var(--accent);
+  font-size: 1.15rem;
   line-height: 1;
   padding: 0;
 }
@@ -255,12 +277,12 @@ table.dash tr.comp-detail td {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .55rem .85rem;
-  font-size: .88rem;
+  font-size: .82rem;
   line-height: 1.4;
 }
 .comp-block strong {
   display: block;
-  font-size: .75rem;
+  font-size: .7rem;
   letter-spacing: .02em;
   text-transform: uppercase;
   color: var(--muted);
@@ -361,53 +383,87 @@ table.dash tr.comp-detail td {
 .meta { color: var(--muted); font-size: .86rem; }
 ul.compact { margin: .3rem 0; padding-left: 1.05rem; }
 
-/* Directions: P2 era bands (PC) + P1 vertical spine */
-.dir-bands {
-  display: none;
-  gap: .55rem;
-  margin: 0 0 1.1rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: .15rem;
+/* Directions: summary box → strategy timeline (S) | validation axes (V) */
+.dir-summary {
+  margin: 0 0 1rem;
+  padding: .9rem 1.05rem;
+  background: #e1ede5;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-left: 5px solid var(--accent);
+  border-radius: .35rem;
+  max-width: 62rem;
 }
-.dir-band {
-  flex: 1 1 0;
-  min-width: 8.5rem;
-  max-width: 14rem;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
-  padding: .65rem .7rem;
-  text-decoration: none;
-  color: inherit;
-  scroll-snap-align: start;
-}
-.dir-band:hover { border-color: var(--accent); }
-.dir-band .yb {
-  font-variant-numeric: tabular-nums;
+.dir-summary h2 {
+  margin: 0 0 .45rem;
+  font-size: 1rem;
   font-weight: 700;
-  font-size: .95rem;
   color: var(--accent);
-  margin: 0 0 .2rem;
 }
-.dir-band .bt {
-  font-size: .82rem;
-  font-weight: 600;
-  line-height: 1.3;
-  margin: 0 0 .35rem;
+.dir-summary p {
+  margin: 0 0 .45rem;
+  font-size: .92rem;
+  line-height: 1.55;
 }
-.dir-band .bc { margin: 0; }
+.dir-summary p:last-child { margin-bottom: 0; }
+.dir-summary strong { color: var(--accent); }
+.dir-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .35rem;
+  margin: 0 0 1rem;
+}
+.dir-jump a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3rem;
+  padding: .22rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: .8rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dir-jump a:hover { border-color: var(--accent); }
+.dir-jump a b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.dir-jump a.v { background: #edeaf5; }
+.dir-jump a.v b { color: #4a3f7a; }
+.dir-jump .sep { flex-basis: .6rem; }
+.dir-lanes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem;
+}
+.lane-head {
+  margin: 0 0 .85rem;
+  padding: .55rem .75rem;
+  border-radius: .35rem;
+  background: var(--head);
+}
+.lane-head h2 {
+  margin: 0 0 .15rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.lane-head p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.dir-lane.validation .lane-head { background: #e4e0f0; }
 .dir-spine {
   list-style: none;
   margin: 0;
   padding: 0 0 0 1.15rem;
   border-left: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line));
-  max-width: 46rem;
 }
 .dir-era {
   position: relative;
-  margin: 0 0 1.35rem;
+  margin: 0 0 1.5rem;
   padding: 0 0 0 .85rem;
+  scroll-margin-top: calc(var(--head-h, 10rem) + .6rem);
 }
 .dir-era::before {
   content: "";
@@ -421,76 +477,161 @@ ul.compact { margin: .3rem 0; padding-left: 1.05rem; }
   border: 2px solid #fffcf6;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, var(--line));
 }
-.dir-era-head { margin: 0 0 .55rem; }
+.dir-era-head, .dir-axis-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .45rem;
+  margin: 0 0 .4rem;
+}
 .dir-era-head .ey {
   font-variant-numeric: tabular-nums;
   font-weight: 750;
-  font-size: 1.05rem;
-  color: var(--accent);
-  margin-right: .35rem;
-}
-.dir-era-head .et {
-  font-weight: 650;
   font-size: 1.02rem;
+  color: var(--accent);
 }
-.dir-era-finding {
-  margin: .25rem 0 .45rem;
-  font-size: .92rem;
-  line-height: 1.45;
-  color: var(--ink);
-}
-.dir-chips { margin: .2rem 0 .45rem; }
-.chip.strat {
-  background: #e8f0ea;
-  color: var(--ink);
+.dir-tag {
+  display: inline-block;
+  padding: .02rem .42rem;
+  border-radius: .25rem;
+  background: var(--accent);
+  color: #fff;
   font-size: .72rem;
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 550;
+  font-weight: 700;
+  letter-spacing: .02em;
 }
-.chip.strat.multi-salt { background: #d9eadf; }
-.chip.strat.multi-solvent { background: #dde4f0; }
-.chip.strat.electrode-fit { background: #ebe3d6; }
-.dir-papers {
+.dir-axis .dir-tag { background: #4a3f7a; }
+.dir-era-head .et, .dir-axis-head .at {
+  font-weight: 700;
+  font-size: 1rem;
+}
+.dir-axis-head .as {
+  color: var(--muted);
+  font-size: .84rem;
+}
+.dir-era-text, .dir-axis-text {
+  margin: 0 0 .6rem;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.dir-layers {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: .45rem;
+  gap: .5rem;
+}
+.dir-layer {
+  background: color-mix(in srgb, var(--panel) 70%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  border-radius: .35rem;
+  padding: .55rem .7rem .6rem;
+}
+.dir-layer.hl {
+  background: #f3f0e2;
+  border-color: #cdbf8f;
+}
+.dl-head {
+  display: flex;
+  align-items: baseline;
+  gap: .35rem;
+  margin: 0 0 .2rem;
+}
+.dl-num { color: var(--accent); font-weight: 700; font-size: .9rem; }
+.dir-axis .dl-num { color: #4a3f7a; }
+.dl-name { font-weight: 700; font-size: .88rem; }
+.dl-text {
+  margin: 0 0 .45rem;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+.dir-layer > .dl-text:last-child { margin-bottom: 0; }
+.dir-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
 }
 .dir-paper {
   background: var(--panel);
   border: 1px solid var(--line);
-  padding: .65rem .75rem;
+  border-left: 3px solid var(--accent);
+  border-radius: .25rem;
+  padding: .5rem .65rem;
 }
-.dir-paper .dp-top {
+.dir-axis .dir-paper { border-left-color: #4a3f7a; }
+.dp-top {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: .35rem .55rem;
-  margin: 0 0 .25rem;
+  gap: .2rem .45rem;
+  margin: 0 0 .2rem;
 }
-.dir-paper .dp-label {
-  font-weight: 650;
-  font-size: .95rem;
+.dp-label { font-weight: 650; font-size: .86rem; }
+.dp-group { color: var(--muted); font-size: .78rem; }
+.dp-finding {
+  margin: .1rem 0 0;
+  font-size: .85rem;
+  line-height: 1.45;
 }
-.dir-paper .dp-group {
-  color: var(--muted);
-  font-size: .82rem;
-}
-.dir-paper .dp-finding {
-  margin: .15rem 0 0;
-  font-size: .88rem;
-  line-height: 1.4;
-}
-.dir-paper .lane-tag {
-  font-size: .7rem;
+.lane-tag {
+  font-size: .68rem;
   font-weight: 600;
   color: #3a4a78;
   background: #d5dced;
-  padding: .08rem .4rem;
+  padding: .04rem .4rem;
   border-radius: 999px;
+}
+.role {
+  display: inline-block;
+  min-width: 4.6rem;
+  text-align: center;
+  padding: .04rem .4rem;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.role.first { background: #4a3f7a; color: #fff; }
+.role.next { background: #e4e0f0; color: #4a3f7a; }
+.dir-ref {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .45rem;
+  padding: .3rem .1rem .3rem 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--line) 80%, transparent);
+  font-size: .82rem;
+  line-height: 1.4;
+}
+.dir-items .dir-ref:last-child { border-bottom: 0; }
+.dir-ref a { font-weight: 600; }
+.dir-ref .dr-cell { color: var(--ink); }
+.dir-ref .xref {
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: .25rem;
+  padding: 0 .3rem;
+  text-decoration: none;
+}
+.dir-axes {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.dir-axis {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid #4a3f7a;
+  border-radius: .35rem;
+  padding: .7rem .8rem .8rem;
+  scroll-margin-top: calc(var(--head-h, 10rem) + .6rem);
 }
 .table-wrap.nested { min-width: 0; margin-top: .45rem; overflow-x: auto; }
 .table-wrap.nested table { min-width: 28rem; width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -519,7 +660,7 @@ ul.compact { margin: .3rem 0; padding-left: 1.05rem; }
   margin-bottom: .28rem;
 }
 .paper-card .pc-cite { margin: 0 0 .35rem; }
-.paper-card .pc-cite a { font-size: .9rem; font-weight: 600; line-height: 1.3; }
+.paper-card .pc-cite a { font-size: .86rem; font-weight: 600; line-height: 1.3; }
 .paper-card .pc-finding {
   margin: 0 0 .4rem;
   font-size: .82rem;
@@ -572,7 +713,7 @@ td.finding {
 }
 .paper-card .comp-expand-btn .chev {
   color: var(--accent);
-  font-size: .9rem;
+  font-size: 1.4rem;
   line-height: 1;
 }
 .paper-card .comp-expand-btn[aria-expanded="true"] {
@@ -581,6 +722,10 @@ td.finding {
 }
 .paper-card .comp-expand-panel {
   margin-top: .3rem;
+  padding: .45rem .5rem;
+  background: #dce9e1;
+  border-left: 4px solid var(--accent);
+  border-radius: .3rem;
 }
 .paper-card .comp-blocks {
   grid-template-columns: 1fr;
@@ -589,8 +734,8 @@ td.finding {
   font-size: .82rem;
 }
 .paper-card .comp-block {
-  padding: .28rem .35rem;
-  background: #f3f7f5;
+  padding: .3rem .45rem;
+  background: #fff;
   border-radius: .25rem;
 }
 footer {
@@ -617,9 +762,9 @@ footer {
     padding: .4rem .5rem;
   }
   .note { padding: .6rem .7rem; font-size: .95rem; margin-bottom: .7rem; line-height: 1.45; }
-  .paper-card .pc-cite a { font-size: .98rem; }
-  .paper-card .chip { font-size: .8rem; }
-  .paper-card dl { font-size: .88rem; line-height: 1.35; }
+  .paper-card .pc-cite a { font-size: .88rem; }
+  .paper-card .chip { font-size: .74rem; }
+  .paper-card dl { font-size: .82rem; line-height: 1.35; }
   .info .tip { max-width: calc(100vw - 1.5rem); }
   .table-wrap.nested { overflow-x: visible; }
   .table-wrap.nested table { min-width: 0; font-size: .8rem; }
@@ -633,14 +778,18 @@ footer {
 }
 @media (min-width: 901px) {
   .card-list { display: none !important; }
-  .dir-bands {
-    display: flex;
-    scroll-snap-type: x proximity;
+}
+@media (min-width: 1080px) {
+  .dir-lanes {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.6rem;
   }
 }
 @media (max-width: 520px) {
   header { padding: .75rem .7rem .55rem; }
   header h1 { font-size: 1.08rem; margin-bottom: .3rem; }
+  .credit { font-size: .74rem; margin-top: .1rem; }
   header .subtitle { font-size: .84rem; }
   nav.tabs { margin-top: .55rem; gap: .28rem; }
   nav.tabs button { padding: .4rem .7rem; font-size: .9rem; min-height: 2.2rem; }
@@ -648,14 +797,17 @@ footer {
   .filters label { min-width: 100%; flex: 1 1 100%; }
   .note { font-size: .93rem; }
   .paper-card { padding: .48rem .55rem; margin-bottom: .38rem; }
-  .paper-card .pc-cite a { font-size: .96rem; }
-  .paper-card .chip { font-size: .78rem; }
-  .paper-card dl { grid-template-columns: 5.2rem 1fr; font-size: .86rem; row-gap: .08rem; }
+  .paper-card .pc-cite a { font-size: .88rem; }
+  .paper-card .chip { font-size: .74rem; }
+  .paper-card dl { grid-template-columns: 5.2rem 1fr; font-size: .82rem; row-gap: .08rem; }
 }
 </style>
 <body>
 <header>
-  <h1>High-entropy Electrolyte (HEE) Literature</h1>
+  <div class="head-row">
+    <h1>High-entropy Electrolyte (HEE) Literature</h1>
+    <p class="credit">정인수 책임</p>
+  </div>
   <p class="subtitle">HEE 관련 논문을 비교해 보고, 연구실 그룹과 발전 방향·연속성까지 이어서 살펴볼 수 있습니다.</p>
   <nav class="tabs" aria-label="Tabs">
     <button type="button" data-panel="dashboard" aria-selected="true">Dashboard</button>
@@ -714,7 +866,7 @@ footer {
   <p class="empty" id="dash-empty" hidden>No papers match the current filters.</p>
 </section>
 <section class="panel" id="directions" aria-label="Directions">
-<p class="note">다성분 전해질에서 전략과 질문이 연도별로 어떻게 옮겨갔는지, 각 단계의 핵심 연구를 따라갑니다.</p><div class="dir-bands" aria-label="Era roadmap"><a class="dir-band" href="#era-e1"><div class="yb">2020</div><div class="bt">다용매 · 동결과 저온 수송</div><div class="bc dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div></a><a class="dir-band" href="#era-e2"><div class="yb">2023</div><div class="bt">희석 다염 · 배위 너머의 응집</div><div class="bc dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span></div></a><a class="dir-band" href="#era-e3"><div class="yb">2024</div><div class="bt">흑연 공삽입 시험대</div><div class="bc dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div></a><a class="dir-band" href="#era-e4"><div class="yb">2025</div><div class="bt">용매 크기 · 안전 · 파우치 규모</div><div class="bc dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span><span class="chip strat electrode-fit">electrode-fit</span></div></a><a class="dir-band" href="#era-e5"><div class="yb">2026</div><div class="bt">염 역할 · 상태 분포 · 온도 평형</div><div class="bc dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span><span class="chip strat electrode-fit">electrode-fit</span></div></a></div><ol class="dir-spine" aria-label="Directions timeline"><li class="dir-era" id="era-e1"><div class="dir-era-head"><span class="ey">2020</span><span class="et">다용매 · 동결과 저온 수송</span></div><p class="dir-era-finding">다용매 혼합에서 동결 억제와 저온 수송을 나눠 보는 전략이 등장한다.</p><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><ul class="dir-papers"><li class="dir-paper"><div class="dp-top"><span class="dp-label">Zhang CCS 2020</span><span class="dp-group">NTU Chen</span></div><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><p class="dp-finding">다종 용매 설계로 저온에서도 액상을 유지하고 이온 이동과 셀 용량을 유지할 수 있었다.</p></li></ul></li><li class="dir-era" id="era-e2"><div class="dir-era-head"><span class="ey">2023</span><span class="et">희석 다염 · 배위 너머의 응집</span></div><p class="dir-era-finding">희석 다염이 배위와 계면을 함께 바꾸며, 평균 배위만으로는 응집·수송이 설명되지 않는다는 관찰이 열린다.</p><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span></div><ul class="dir-papers"><li class="dir-paper"><div class="dp-top"><span class="dp-label">Wang NC 2023</span><span class="dp-group">TU Delft RST</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span></div><p class="dp-finding">다종 염 설계로 낮은 총 농도에서도 수송과 Li 계면을 바꿀 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Wang AM 2023</span><span class="dp-group">TU Delft RST</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><p class="dp-finding">다종 염 설계로 nitrate를 액상에 유지하며 계면과 셀 수명을 개선할 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Kim NE 2023</span><span class="dp-group">Stanford Cui</span></div><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><p class="dp-finding">다종 용매 설계로 국소 배위 평균은 유지한 채 응집 규모와 Li+ 확산을 바꿀 수 있었다.</p></li></ul></li><li class="dir-era" id="era-e3"><div class="dir-era-head"><span class="ey">2024</span><span class="et">흑연 공삽입 시험대</span></div><p class="dir-era-finding">PC graphite 공삽입이 다염 설계를 검증하는 전극 시험대로 올라온다.</p><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><ul class="dir-papers"><li class="dir-paper"><div class="dp-top"><span class="dp-label">Wang AEL 2024</span><span class="dp-group">TU Delft RST</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><p class="dp-finding">다종 염 설계로 PC 흑연의 공삽입을 줄이고 SEI를 바꿀 수 있었다.</p></li></ul></li><li class="dir-era" id="era-e4"><div class="dir-era-head"><span class="ey">2025</span><span class="et">용매 크기 · 안전 · 파우치 규모</span></div><p class="dir-era-finding">용매 분자 크기와 산업·Ah급 셀 조건이 다염·다용매 해석의 범위를 넓힌다.</p><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span><span class="chip strat electrode-fit">electrode-fit</span></div><ul class="dir-papers"><li class="dir-paper"><div class="dp-top"><span class="dp-label">Wang AM 2025</span><span class="dp-group">Wuhan Zhejun Li</span></div><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><p class="dp-finding">다종 용매 설계로 같은 성분 수에서도 배위 교환과 저온 수송을 바꿀 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Liu ESM 2025</span><span class="dp-group">State Grid Hunan</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><p class="dp-finding">다종 염·2단 주액 설계로 고함량 TEP에서도 흑연 효율과 장기 용량을 끌어올릴 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Zhang AEL 2025</span><span class="dp-group">Cheng</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><p class="dp-finding">다종 염 설계로 벌크 전도도보다 전극 분극과 고율 충전을 개선할 수 있었다.</p></li></ul></li><li class="dir-era" id="era-e5"><div class="dir-era-head"><span class="ey">2026</span><span class="et">염 역할 · 상태 분포 · 온도 평형</span></div><p class="dir-era-finding">성분 수 너머의 염 역할, 상태 분포, 온도별 평형, 지표와 수명의 어긋남이 여러 연구실에서 동시에 커진다.</p><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat multi-solvent">multi-solvent</span><span class="chip strat electrode-fit">electrode-fit</span></div><ul class="dir-papers"><li class="dir-paper"><div class="dp-top"><span class="dp-label">Xia JACS 2026</span><span class="dp-group">Tsinghua Kai Liu</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span></div><p class="dp-finding">다종 염 설계로 탄산염 용해와 Li 금속-NCM811 수명을 함께 맞출 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Zhang ACS Nano 2026</span><span class="dp-group">Qingdao</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span></div><p class="dp-finding">다종 염 분율 설계로 배위 지표와 셀 수명을 함께 맞출 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Yang JACS 2026</span><span class="dp-group">CAS 공동</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span></div><p class="dp-finding">다종 염 설계로 온도 응답이 다른 음이온을 조합해 배위 변화를 줄일 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Liu AFM 2026</span><span class="dp-group">NUIST + Cheng</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span></div><p class="dp-finding">다종 염 설계로 배위 조합을 확인한 뒤 셀 수명을 끌어올릴 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">He MSDE 2026</span><span class="dp-group">ECUST</span></div><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><p class="dp-finding">다종 용매 설계로 배위 상태 분포와 Li+ 확산을 함께 읽을 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Luo Joule 2026</span><span class="dp-group">Hunan Gao–Lu</span></div><div class="dir-chips"><span class="chip strat multi-solvent">multi-solvent</span></div><p class="dp-finding">다종 용매 설계로 온도별 배위 분포와 저온 계면 응답을 맞출 수 있었다.</p></li><li class="dir-paper"><div class="dp-top"><span class="dp-label">Liu MH 2026</span><span class="lane-tag">Following</span><span class="dp-group">NUIST–Cheng</span></div><div class="dir-chips"><span class="chip strat multi-salt">multi-salt</span><span class="chip strat electrode-fit">electrode-fit</span></div><p class="dp-finding">작은 ester·다종 염 설계로 graphite 저온 수명과 배위·계면 관찰을 함께 맞출 수 있었다.</p></li></ul></li></ol>
+<section class="dir-summary" aria-label="핵심 전략 및 목표"><h2>핵심 전략 및 목표</h2><p><strong>핵심 전략은</strong> 여러 염과 용매를 섞어 혼합·용매화 entropy를 높이고, Li⁺ 주변의 배위 구조를 다양하게 만드는 것이다.</p><p><strong>목표는</strong> 저온에서도 액상과 이온 수송을 유지하는 것이다. 또한 음이온이 참여한 배위로 안정한 계면을 만들어, 이온 전도도와 전기화학 안정성 사이의 trade-off를 줄이는 것이다.</p><p><strong>현재까지 확인된 것은</strong> 성분의 수보다 Li⁺ 배위에 들어가는 성분과 그 종류·크기·분율이 수송과 계면을 정한다는 점이다. 배위 지표가 가장 좋은 조성이 셀 성능에서도 가장 좋지는 않았으며, 셀 성능은 계면 반응에 크게 좌우된다.</p></section><nav class="dir-jump" aria-label="Directions index"><a href="#era-s1"><b>S1</b>2020</a><a href="#era-s2"><b>S2</b>2023</a><a href="#era-s3"><b>S3</b>2025–26</a><a href="#era-s4"><b>S4</b>2026</a><span class="sep" aria-hidden="true"></span><a class="v" href="#axis-v1"><b>V1</b>Li 금속·무음극·저온 coin</a><a class="v" href="#axis-v2"><b>V2</b>graphite 음극</a><a class="v" href="#axis-v3"><b>V3</b>Ah급 셀</a></nav><div class="dir-lanes"><section class="dir-lane strategy" aria-label="설계 전략"><div class="lane-head"><h2>설계 전략</h2><p>설계 변수가 섞는 용매의 수에서 Li⁺ 배위에 들어가는 성분, 성분의 종류·크기·분율, 배위의 entropy로 정교해진다.</p></div><ol class="dir-spine"><li class="dir-era" id="era-s1"><div class="dir-era-head"><span class="ey">2020</span><span class="dir-tag">S1</span><span class="et">섞는 용매의 수</span></div><p class="dir-era-text">여러 용매를 섞어 혼합 entropy를 높이면 결정화가 늦어지고 액상 범위가 넓어진다는 원리에서 출발한다. 이 단계에서 설계하는 것은 섞는 용매의 수이며, 열 가지 용매를 같은 비율로 섞어 영하의 온도에서도 전해액을 액체로 유지하고 이온 이동과 셀 작동을 이어 가는 것이 목표였다.</p><ol class="dir-layers"><li class="dir-layer"><div class="dl-head"><span class="dl-num">①</span><span class="dl-name">용매 수</span></div><p class="dl-text">EC를 포함한 열 가지 용매를 같은 부피분율로 섞어 혼합 entropy를 키운다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ut3lg8rb.md">2020 Zhang · CCS Chemistry (2021 권호)</a><span class="dp-group">NTU Singapore · Xiaodong Chen</span></div><p class="dp-finding">다종 용매 설계로 저온에서도 액상을 유지하고 이온 이동과 셀 용량을 유지할 수 있었다</p></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">②</span><span class="dl-name">겨냥한 물성</span></div><p class="dl-text">결정화 지연으로 액상 범위를 넓히고, 점도 저하로 저온 이온 이동을 지킨다.</p></li></ol></li><li class="dir-era" id="era-s2"><div class="dir-era-head"><span class="ey">2023</span><span class="dir-tag">S2</span><span class="et">Li⁺ 배위에 들어가는 성분</span></div><p class="dir-era-text">entropy를 높이는 목적이 액상 유지에서 Li⁺ 주변 배위의 조절로 옮겨 간다. 음이온이 제1 배위권에 들어가면 무기 성분이 많은 안정한 계면이 생기지만, 음이온 하나가 여러 Li⁺를 이어 큰 이온 클러스터가 생기면 이동이 느려지기 쉽다. 이 단계에서 설계하는 것은 Li⁺ 배위에 들어가는 성분이며, 여러 염과 여러 약배위 용매를 섞어 높은 총 농도 없이도 음이온을 포함한 작은 이온 클러스터를 만들고, 안정한 계면과 빠른 Li⁺ 이동을 함께 얻는 것이 목표가 된다.</p><ol class="dir-layers"><li class="dir-layer"><div class="dl-head"><span class="dl-num">①</span><span class="dl-name">음이온</span></div><p class="dl-text">여러 음이온을 제1 배위권에 함께 들여, 낮은 총 농도에서도 음이온이 참여한 배위와 Li 계면을 만든다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/e8m328xh.md">2023 Wang · Nature Communications</a><span class="dp-group">TU Delft · Marnix Wagemaker</span></div><p class="dp-finding">다종 염 설계로 낮은 총 농도에서도 수송과 Li 계면을 바꿀 수 있었다</p></li></ul></li><li class="dir-layer hl"><div class="dl-head"><span class="dl-num">②</span><span class="dl-name">작은 이온 클러스터</span></div><p class="dl-text">배위 용매를 적게 두고 배위하지 않는 희석제를 많이 넣으면 용매만으로는 Li⁺를 다 둘러싸지 못해 음이온이 제1 배위권에 들어가고, 이때 음이온 하나가 여러 Li⁺를 이어 큰 응집이 생기기 쉽다. 배위력이 약한 용매를 여러 종 섞어 혼합 entropy를 높이면 Li⁺마다 배위 조합이 다양해지고, 제1 배위권의 음이온 참여는 유지된 채 큰 응집이 작은 클러스터로 나뉜다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/nqpsxli7.md">2023 Kim · Nature Energy</a><span class="dp-group">Stanford University · Yi Cui</span></div><p class="dp-finding">다종 용매 설계로 국소 배위 평균은 유지한 채 응집 규모와 Li+ 확산을 바꿀 수 있었다</p></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">③</span><span class="dl-name">난용성 염</span></div><p class="dl-text">염의 다양성으로 탄산염 용매에 녹기 어려운 nitrate를 액상에 유지해 배위와 계면 형성에 참여시킨다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ap7fl78t.md">2023 Wang · Advanced Materials</a><span class="dp-group">TU Delft · Marnix Wagemaker</span></div><p class="dp-finding">다종 염 설계로 nitrate를 액상에 유지하며 계면과 셀 수명을 개선할 수 있었다</p></li></ul></li></ol></li><li class="dir-era" id="era-s3"><div class="dir-era-head"><span class="ey">2025–26</span><span class="dir-tag">S3</span><span class="et">성분의 종류·크기·분율</span></div><p class="dir-era-text">같은 수의 성분 안에서 무엇을 얼마나 고르는지가 결과를 정한다는 단계로 넘어간다. 용매 분자의 크기, 염의 역할, 염 분율, 염의 수를 하나씩 바꾸어 보니 배위 다양성과 bulk 수송이 가장 좋은 조성이 셀 수명에서도 가장 좋지는 않았고, 저자들은 그 차이를 전극 위 피막과 계면 반응으로 설명했다. 이로써 성분 선택의 기준이 bulk 배위에서 계면 반응까지 넓어진다.</p><ol class="dir-layers"><li class="dir-layer"><div class="dl-head"><span class="dl-num">①</span><span class="dl-name">용매 분자 크기</span></div><p class="dl-text">성분 수를 같게 두고 ester 분자의 크기만 바꾸면 배위 교환과 저온 수송이 달라진다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/nwawt6ye.md">2025 Wang · Advanced Materials</a><span class="dp-group">Wuhan University · Zhejun Li</span></div><p class="dp-finding">다종 용매 설계로 같은 성분 수에서도 배위 교환과 저온 수송을 바꿀 수 있었다</p></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">②</span><span class="dl-name">염의 역할</span></div><p class="dl-text">염의 donor 성격과 경쟁 배위를 기준으로 염을 역할별로 골라, 탄산염에 녹기 어려운 염의 용해와 Li⁺ 배위망을 함께 맞춘다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/udwjk9tv.md">2026 Xia · JACS</a><span class="dp-group">Tsinghua University · Kai Liu</span></div><p class="dp-finding">다종 염 설계로 탄산염 용해와 Li 금속-NCM811 수명을 함께 맞출 수 있었다</p></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">③</span><span class="dl-name">염 분율</span></div><p class="dl-text">같은 네 가지 염을 균등하게 나눈 조성은 배위 다양성과 전도도가 더 높았지만, LiPF₆ 비중이 큰 조성이 더 얇은 SEI와 함께 더 긴 수명을 보였다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/fyer9uhf.md">2026 Zhang · ACS Nano</a><span class="dp-group">Qingdao University · Timing Fang</span></div><p class="dp-finding">다종 염 분율 설계로 배위 지표와 셀 수명을 함께 맞출 수 있었다</p></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">④</span><span class="dl-name">염의 수</span></div><p class="dl-text">염을 6종에서 10종까지 늘려도 배위 구조의 종류는 7종에서 가장 많았고, 전도도와 계면 반응 속도도 7종 조성이 앞섰다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/iszjvdm6.md">2026 Liu · Advanced Functional Materials</a><span class="dp-group">NUIST · Jingfa Li · Xin-Bing Cheng</span></div><p class="dp-finding">다종 염 설계로 배위 조합을 확인한 뒤 셀 수명을 끌어올릴 수 있었다</p></li></ul></li></ol></li><li class="dir-era" id="era-s4"><div class="dir-era-head"><span class="ey">2026</span><span class="dir-tag">S4</span><span class="et">배위 형성 entropy·배위 상태의 분포</span></div><p class="dir-era-text">온도가 내려가면 Li⁺ 주변의 배위가 바뀌고, 그 변화가 저온의 수송과 계면을 좌우한다. 배위 반응의 ΔG = ΔH − TΔS에서 온도는 entropy 항의 비중을 바꾸므로, 이 단계에서는 배위가 만들어질 때의 entropy와 배위 상태가 얼마나 고르게 퍼져 있는지를 설계 변수로 삼는다. 목표는 넓은 온도 범위에서 같은 배위와 계면을 유지하는 것이다.</p><ol class="dir-layers"><li class="dir-layer"><div class="dl-head"><span class="dl-num">①</span><span class="dl-name">음이온별 온도 응답</span></div><p class="dl-text">음이온마다 Li⁺ 배위에 들어갈 때의 entropy 부호가 달라, 부호가 반대인 두 음이온을 섞으면 온도가 바뀌어도 배위가 덜 변한다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/q4ra9alb.md">2026 Yang · JACS</a><span class="dp-group">CAS Institute of Physics · Hong Li</span></div><p class="dp-finding">다종 염 설계로 온도 응답이 다른 음이온을 조합해 배위 변화를 줄일 수 있었다</p></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">②</span><span class="dl-name">온도별 최적 분포</span></div><p class="dl-text">배위 상태가 가장 고르게 퍼진 조성은 온도에 따라 달라지며, 저온에서는 그 조성이 bulk 전도도가 더 높은 조성보다 계면 반응이 빨라 셀 수명이 길었다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/7jaaawj8.md">2026 Luo · Joule</a><span class="dp-group">Hunan University · Bingan Lu</span></div><p class="dp-finding">다종 용매 설계로 온도별 배위 분포와 저온 계면 응답을 맞출 수 있었다</p></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">③</span><span class="dl-name">분포와 Li⁺ 확산</span></div><p class="dl-text">배위 상태가 고르게 퍼질수록 Li⁺가 주변에 덜 묶여 더 빨리 확산한다는 상관이 계산으로 나타났다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/jxh45szf.md">2026 He · Molecular Systems Design &amp; Engineering</a><span class="dp-group">East China Univ. of Sci. &amp; Tech. · Cheng Lian</span></div><p class="dp-finding">다종 용매 설계로 배위 상태 분포와 Li+ 확산을 함께 읽을 수 있었다</p></li></ul></li></ol></li></ol></section><section class="dir-lane validation" aria-label="셀 실증"><div class="lane-head"><h2>셀 실증</h2><p>셀 실증은 셀 종류별 축으로 나뉜다. 축마다 처음 확인한 연구가 있고, 이후 연구들이 같은 수준의 실증을 이어 간다.</p></div><div class="dir-axes"><article class="dir-axis" id="axis-v1"><div class="dir-axis-head"><span class="dir-tag">V1</span><span class="at">Li 금속·무음극·저온 coin</span><span class="as">전해액 반응이 드러나는 셀</span></div><p class="dir-axis-text">전해액의 차이가 셀 결과에 바로 드러나는 조건에서 원리를 확인하는 축이다. 셀에 공급된 리튬의 양이 제한된 Li 금속·무음극 셀에서는 석출과 회수의 효율이 수명에 그대로 나타나고, 저온 coin에서는 액상 유지와 이온 이동의 차이가 남는 용량으로 나타난다. 2020년 저온 coin과 2023년 Li 금속·무음극 셀에서 처음 확인된 뒤, 새 전략을 검증하는 기본 셀로 계속 쓰인다.</p><ol class="dir-layers"><li class="dir-layer"><div class="dl-head"><span class="dl-num">①</span><span class="dl-name">저온 coin</span></div><p class="dl-text">영하에서 남는 용량으로 액상 유지와 이온 이동을 셀 수준에서 확인한다.</p><ul class="dir-items"><li class="dir-ref"><span class="role first">First</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ut3lg8rb.md">2020 Zhang · CCS Chemistry (2021 권호)</a><span class="dr-cell">LMO‖LTO coin, −40·−60°C</span><a class="xref" href="#era-s1">S1</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/7jaaawj8.md">2026 Luo · Joule</a><span class="dr-cell">K-ion PBA‖PTCDI cell, −20°C (other ion)</span><a class="xref" href="#era-s4">S4</a></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">②</span><span class="dl-name">Li 금속 셀</span></div><p class="dl-text">공급된 리튬의 양이 제한된 셀에서 석출 형태와 수명으로 음이온 참여 배위의 효과를 확인한다.</p><ul class="dir-items"><li class="dir-ref"><span class="role first">First</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/e8m328xh.md">2023 Wang · Nature Communications</a><span class="dr-cell">Li‖NCM811 coin</span><a class="xref" href="#era-s2">S2</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ap7fl78t.md">2023 Wang · Advanced Materials</a><span class="dr-cell">Li‖NCM811 coin</span><a class="xref" href="#era-s2">S2</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/nwawt6ye.md">2025 Wang · Advanced Materials</a><span class="dr-cell">Li‖NCM811 coin, 10C · −60°C</span><a class="xref" href="#era-s3">S3</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/udwjk9tv.md">2026 Xia · JACS</a><span class="dr-cell">Li‖NCM811 coin</span><a class="xref" href="#era-s3">S3</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/iszjvdm6.md">2026 Liu · Advanced Functional Materials</a><span class="dr-cell">Li‖NCM523 coin</span><a class="xref" href="#era-s3">S3</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/jxh45szf.md">2026 He · Molecular Systems Design &amp; Engineering</a><span class="dr-cell">Li‖NCM811 coin</span><a class="xref" href="#era-s4">S4</a></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">③</span><span class="dl-name">무음극 셀</span></div><p class="dl-text">음극 없이 Cu 위에 석출되는 리튬만으로 작동하는 셀에서 고율 석출과 수명을 확인한다.</p><ul class="dir-items"><li class="dir-ref"><span class="role first">First</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/nqpsxli7.md">2023 Kim · Nature Energy</a><span class="dr-cell">Cu‖NMC532 anode-free pouch (~200 mAh)</span><a class="xref" href="#era-s2">S2</a></li><li class="dir-ref"><span class="role first">First</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/e8m328xh.md">2023 Wang · Nature Communications</a><span class="dr-cell">Cu‖LiFePO₄ anode-free coin</span><a class="xref" href="#era-s2">S2</a></li></ul></li></ol></article><article class="dir-axis" id="axis-v2"><div class="dir-axis-head"><span class="dir-tag">V2</span><span class="at">graphite 음극</span><span class="as">장기 수명·PC 공삽입·저온 작동</span></div><p class="dir-axis-text">상용 음극인 graphite에서 전해액이 버티는지를 확인하는 축이다. graphite에서는 용매가 Li⁺와 함께 층 사이로 들어가 구조를 무너뜨리거나, 낮은 온도에서 탈용매화와 계면 통과가 느려져 용량이 줄고 Li 석출이 생길 수 있다. 음이온이 참여한 배위가 만드는 SEI로 장기 수명, PC 공삽입 억제, 저온 작동을 보이는 것이 이 축의 목표이며, 각각 2023년, 2024년, 2025년에 처음 확인되었다.</p><ol class="dir-layers"><li class="dir-layer"><div class="dl-head"><span class="dl-num">①</span><span class="dl-name">장기 수명</span></div><p class="dl-text">다종 염 배위가 상용 음극에서도 안정한 SEI를 유지하는지 장기 수명으로 확인한다.</p><ul class="dir-items"><li class="dir-ref"><span class="role first">First</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ap7fl78t.md">2023 Wang · Advanced Materials</a><span class="dr-cell">graphite‖NCM811 coin, 2.0C 1000 cycles</span><a class="xref" href="#era-s2">S2</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/nwawt6ye.md">2025 Wang · Advanced Materials</a><span class="dr-cell">graphite‖NCM811 coin · pouch</span><a class="xref" href="#era-s3">S3</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/9zh77jjv.md">2025 Zhang · ACS Energy Letters</a><span class="dr-cell">graphite‖NCM523 coin</span><a class="xref" href="#axis-v3">V3</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/fyer9uhf.md">2026 Zhang · ACS Nano</a><span class="dr-cell">graphite‖NCM955 coin, 1C 1500 cycles</span><a class="xref" href="#era-s3">S3</a></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">②</span><span class="dl-name">PC 공삽입·SEI</span></div><p class="dl-text">다섯 가지 염으로 Li⁺ 주변의 PC 일부를 음이온으로 바꾸어, PC가 graphite 층에 함께 들어가는 반응을 줄이고 음이온 유래 SEI를 만든다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><span class="role first">First</span><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/rqvtd779.md">2024 Wang · ACS Energy Letters</a><span class="dp-group">TU Delft · Marnix Wagemaker</span></div><p class="dp-finding">다종 염 설계로 PC 흑연의 공삽입을 줄이고 SEI를 바꿀 수 있었다</p></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ix4vlfez.md">2025 Liu · Energy Storage Materials</a><span class="dr-cell">high-TEP electrolyte, graphite initial efficiency</span><a class="xref" href="#axis-v3">V3</a></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">③</span><span class="dl-name">저온 작동</span></div><p class="dl-text">낮은 온도에서 탈용매화와 계면 통과가 느려지는 graphite에서 남는 용량과 수명을 확인한다.</p><ul class="dir-items"><li class="dir-ref"><span class="role first">First</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/nwawt6ye.md">2025 Wang · Advanced Materials</a><span class="dr-cell">graphite‖NCM811 pouch, −30°C</span><a class="xref" href="#era-s3">S3</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/fyer9uhf.md">2026 Zhang · ACS Nano</a><span class="dr-cell">graphite‖NCM955, −30°C 200 cycles</span><a class="xref" href="#era-s3">S3</a></li><li class="dir-paper"><div class="dp-top"><span class="role next">Continued</span><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/m6ti3vj4.md">2026 Liu · Materials Horizons</a><span class="lane-tag">Following</span><span class="dp-group">NUIST · Jingfa Li · Xin-Bing Cheng</span></div><p class="dp-finding">작은 ester·다종 염 설계로 graphite 저온 수명과 배위·계면 관찰을 함께 맞출 수 있었다</p></li></ul></li></ol></article><article class="dir-axis" id="axis-v3"><div class="dir-axis-head"><span class="dir-tag">V3</span><span class="at">Ah급 셀</span><span class="as">공정·고율 충전·안전</span></div><p class="dir-axis-text">조성 설계를 Ah급 셀과 산업 공정, 안전 시험에서 확인하는 축이다. 실용 셀에서는 bulk 전도도보다 전극 안의 분극이 고율 충전을 제한하고, 난연 용매는 안전을 높이지만 graphite의 낮은 전위에서 분해되어 초기 효율을 떨어뜨린다. 염 조합과 주액 공정으로 이 trade-off를 풀어 성능과 안전을 같은 실용 셀에서 보이는 것이 목표이며, 2025년에 처음 확인된 뒤 2026년 연구들이 Ah급 pouch 실증을 이어 간다.</p><ol class="dir-layers"><li class="dir-layer"><div class="dl-head"><span class="dl-num">①</span><span class="dl-name">Ah급 셀과 공정</span></div><p class="dl-text">첫 충전용 전해액과 보충 전해액을 나누어 넣는 공정까지 포함해, Ah급 셀에서 graphite 초기 효율과 장기 용량을 확인한다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><span class="role first">First</span><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ix4vlfez.md">2025 Liu · Energy Storage Materials</a><span class="dp-group">State Grid Hunan Electric Power · Kuo Chen</span></div><p class="dp-finding">다종 염·2단 주액 설계로 고함량 TEP에서도 흑연 효율과 장기 용량을 끌어올릴 수 있었다</p></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/fyer9uhf.md">2026 Zhang · ACS Nano</a><span class="dr-cell">graphite‖NCM955 1 Ah pouch</span><a class="xref" href="#era-s3">S3</a></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/q4ra9alb.md">2026 Yang · JACS</a><span class="dr-cell">Si/C‖Ni90 1.2 Ah pouch, −20°C</span><a class="xref" href="#era-s4">S4</a></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">②</span><span class="dl-name">고율 충전과 전극 분극</span></div><p class="dl-text">bulk 전도도는 기준 전해액보다 낮지만 전극 분극을 줄여 고율 충전 용량을 높이고, 3 Ah pouch에서 장기 수명을 확인한다.</p><ul class="dir-items"><li class="dir-paper"><div class="dp-top"><span class="role first">First</span><a class="dp-label" href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/9zh77jjv.md">2025 Zhang · ACS Energy Letters</a><span class="dp-group">Southeast University · Xin-Bing Cheng</span></div><p class="dp-finding">다종 염 설계로 벌크 전도도보다 전극 분극과 고율 충전을 개선할 수 있었다</p></li><li class="dir-ref"><span class="role next">Continued</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/fyer9uhf.md">2026 Zhang · ACS Nano</a><span class="dr-cell">graphite‖NCM955 coin, 0.2–5C</span><a class="xref" href="#era-s3">S3</a></li></ul></li><li class="dir-layer"><div class="dl-head"><span class="dl-num">③</span><span class="dl-name">안전</span></div><p class="dl-text">난연 용매 함량과 착화·nail 시험, 노화한 Ah급 pouch의 가속 열량 시험으로 성능과 안전을 같은 셀 계열에서 본다.</p><ul class="dir-items"><li class="dir-ref"><span class="role first">First</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/ix4vlfez.md">2025 Liu · Energy Storage Materials</a><span class="dr-cell">high-TEP, ignition · nail test</span></li><li class="dir-ref"><span class="role first">First</span><a href="https://github.com/insu96-dot/hee-literature/blob/cursor/compare-db-p1-sqlite-1719/literature/reviews/master/individual-readers/9zh77jjv.md">2025 Zhang · ACS Energy Letters</a><span class="dr-cell">self-extinguishing time, aged 3 Ah pouch ARC</span></li></ul></li></ol></article></div></section></div>
 </section>
 <section class="panel" id="groups" aria-label="Groups">
 <p class="note">교신저자 소속 연구실별로 논문이 어떻게 묶이는지 보여 줍니다. 그룹 해석의 편향을 점검하는 백데이터로 쓰입니다.</p>
@@ -1179,9 +1331,16 @@ document.addEventListener("pointerleave", (e) => {
   btn.classList.remove("show-tip");
 }, true);
 
+function syncHeadHeight() {
+  const head = document.querySelector("header");
+  if (head) document.documentElement.style.setProperty("--head-h", head.offsetHeight + "px");
+}
+
 window.addEventListener("resize", () => {
+  syncHeadHeight();
   document.querySelectorAll(".info.open, .info.show-tip").forEach(placeTip);
 });
+syncHeadHeight();
 
 const hash = (location.hash || "#dashboard").replace(/^#/, "") || "dashboard";
 const allowed = new Set(["dashboard","directions","groups","continuity"]);
